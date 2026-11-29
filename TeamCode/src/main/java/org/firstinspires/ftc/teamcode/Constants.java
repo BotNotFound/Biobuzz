@@ -33,9 +33,11 @@ public class Constants {
         // servos are mounted so that they push against each other.
         public static final Servo.Direction LEFT_DIRECTION = Servo.Direction.FORWARD;
         public static final Servo.Direction RIGHT_DIRECTION = Servo.Direction.FORWARD;
-        // Narrow these if wires or the frame limit travel.
-        public static final double MIN_ANGLE = -150;
-        public static final double MAX_ANGLE = 150;
+        // How far the turret can turn from facing front (0) before hitting each endstop,
+        // in turret degrees. Both are positive numbers. NaN means not measured yet, and
+        // the turret will not turn toward that side until it is set.
+        public static final double LEFT_ENDSTOP_DEGREES = Double.NaN;
+        public static final double RIGHT_ENDSTOP_DEGREES = Double.NaN;
     }
 
     // TODO: DriveConstants, FieldConstants

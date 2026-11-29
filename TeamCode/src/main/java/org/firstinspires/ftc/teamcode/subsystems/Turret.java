@@ -47,12 +47,18 @@ public class Turret {
 
     private void setAngle(double degrees) {
         targetAngle = Range.clip(Math.IEEEremainder(degrees, 360),
-            TurretConstants.MIN_ANGLE, TurretConstants.MAX_ANGLE);
+            -travelTo(TurretConstants.RIGHT_ENDSTOP_DEGREES),
+            travelTo(TurretConstants.LEFT_ENDSTOP_DEGREES));
 
         double servoDegrees = targetAngle / TurretConstants.TURRET_DEGREES_PER_SERVO_DEGREE;
         double offset = servoDegrees / TurretConstants.SERVO_RANGE_DEGREES;
         double position = Range.clip(0.5 + offset, 0, 1);
         leftServo.setPosition(position);
         rightServo.setPosition(position);
+    }
+
+    // An unset (NaN) endstop allows no travel. Clipping against NaN would not limit at all.
+    private static double travelTo(double endstopDegrees) {
+        return Double.isNaN(endstopDegrees) ? 0 : endstopDegrees;
     }
 }
