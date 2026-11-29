@@ -15,15 +15,15 @@ import java.util.function.Supplier;
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 public class Turret {
-    private final ServoImplEx leftServo;
-    private final ServoImplEx rightServo;
+    private final ServoImplEx servo1;
+    private final ServoImplEx servo2;
     private double targetAngle = 0;
 
     public Turret(HardwareMap hardwareMap) {
-        leftServo = createServo(hardwareMap,
-            TurretConstants.LEFT_SERVO_NAME, TurretConstants.LEFT_DIRECTION);
-        rightServo = createServo(hardwareMap,
-            TurretConstants.RIGHT_SERVO_NAME, TurretConstants.RIGHT_DIRECTION);
+        servo1 = createServo(hardwareMap,
+            TurretConstants.SERVO_1_NAME, TurretConstants.SERVO_1_DIRECTION);
+        servo2 = createServo(hardwareMap,
+            TurretConstants.SERVO_2_NAME, TurretConstants.SERVO_2_DIRECTION);
     }
 
     private static ServoImplEx createServo(HardwareMap hardwareMap, String name,
@@ -37,11 +37,11 @@ public class Turret {
     }
 
     public Command turnTo(double degrees) {
-        return instant(() -> setAngle(degrees)).requiring(leftServo, rightServo);
+        return instant(() -> setAngle(degrees)).requiring(servo1, servo2);
     }
 
     public Command turnBy(double degrees) {
-        return instant(() -> setAngle(targetAngle + degrees)).requiring(leftServo, rightServo);
+        return instant(() -> setAngle(targetAngle + degrees)).requiring(servo1, servo2);
     }
 
     public Command aimAt(Supplier<Pose> robotPose, Pose target) {
@@ -52,7 +52,7 @@ public class Turret {
                 setAngle(Math.toDegrees(fieldAngle - robot.heading()));
             })
             .setDone(() -> false)
-            .requiring(leftServo, rightServo);
+            .requiring(servo1, servo2);
     }
 
     public double getTargetAngle() {
@@ -70,8 +70,8 @@ public class Turret {
         double servoDegrees = targetAngle / TurretConstants.TURRET_DEGREES_PER_SERVO_DEGREE;
         double offset = servoDegrees / TurretConstants.SERVO_RANGE_DEGREES;
         double position = Range.clip(0.5 + offset, 0, 1);
-        leftServo.setPosition(position);
-        rightServo.setPosition(position);
+        servo1.setPosition(position);
+        servo2.setPosition(position);
     }
 
     private static double wrapAngle(double degrees, double current, double min, double max) {

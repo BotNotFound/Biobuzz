@@ -22,14 +22,14 @@ public class Constants {
     }
 
     public static class TurretConstants {
-        public static final String LEFT_SERVO_NAME = "turretLeft";
-        public static final String RIGHT_SERVO_NAME = "turretRight";
+        public static final String SERVO_1_NAME = "servo1";
+        public static final String SERVO_2_NAME = "servo2";
         public static final double MIN_PULSE_US = 500;
         public static final double MAX_PULSE_US = 2500;
         public static final double SERVO_RANGE_DEGREES = 300;
         public static final double TURRET_DEGREES_PER_SERVO_DEGREE = 2.75;
-        public static final Servo.Direction LEFT_DIRECTION = Servo.Direction.FORWARD;
-        public static final Servo.Direction RIGHT_DIRECTION = Servo.Direction.FORWARD;
+        public static final Servo.Direction SERVO_1_DIRECTION = Servo.Direction.FORWARD;
+        public static final Servo.Direction SERVO_2_DIRECTION = Servo.Direction.FORWARD;
         public static final double LEFT_ENDSTOP_DEGREES = Double.NaN;
         public static final double RIGHT_ENDSTOP_DEGREES = Double.NaN;
         public static final double ENDSTOP_SWITCH_DEGREES = 10;
