@@ -45,9 +45,9 @@ public class TurretMeasureOpMode extends OpMode {
         servo1.setPosition(position);
         servo2.setPosition(position);
 
-        telemetry.addData("Servo angle", "%.1f deg", Turret.toServoDegrees(turretAngle));
-        telemetry.addData("Turret angle", "%.1f deg (+ is left)", turretAngle);
-        telemetry.addLine("D-pad left/right: 2 deg, up/down: 10 deg (up = left)");
+        telemetry.addData("Motor angle", "%.1f deg (+ is left)",
+            Turret.toServoDegrees(turretAngle));
+        telemetry.addLine("D-pad left/right: small step, up/down: big step (up = left)");
         telemetry.addLine("A: back to 0");
     }
 }
