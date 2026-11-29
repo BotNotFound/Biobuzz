@@ -26,8 +26,8 @@ public class Turret {
             TurretConstants.SERVO_2_NAME, TurretConstants.SERVO_2_DIRECTION);
     }
 
-    private static ServoImplEx createServo(HardwareMap hardwareMap, String name,
-                                           Servo.Direction direction) {
+    public static ServoImplEx createServo(HardwareMap hardwareMap, String name,
+                                          Servo.Direction direction) {
         ServoImplEx servo = hardwareMap.get(ServoImplEx.class, name);
 
         servo.setPwmRange(new PwmControl.PwmRange(
@@ -67,11 +67,18 @@ public class Turret {
             -travelTo(TurretConstants.RIGHT_ENDSTOP_DEGREES),
             travelTo(TurretConstants.LEFT_ENDSTOP_DEGREES));
 
-        double servoDegrees = targetAngle / TurretConstants.TURRET_DEGREES_PER_SERVO_DEGREE;
-        double offset = servoDegrees / TurretConstants.SERVO_RANGE_DEGREES;
-        double position = Range.clip(0.5 + offset, 0, 1);
+        double position = toServoPosition(targetAngle);
         servo1.setPosition(position);
         servo2.setPosition(position);
+    }
+
+    public static double toServoDegrees(double turretDegrees) {
+        return turretDegrees * TurretConstants.SERVO_DEGREES_PER_TURRET_DEGREE;
+    }
+
+    public static double toServoPosition(double turretDegrees) {
+        double offset = toServoDegrees(turretDegrees) / TurretConstants.SERVO_RANGE_DEGREES;
+        return Range.clip(0.5 + offset, 0, 1);
     }
 
     private static double wrapAngle(double degrees, double current, double min, double max) {
