@@ -13,5 +13,11 @@ public class Constants {
         public static final double RUN_POWER = 1.0;
     }
 
-    // TODO: TransferConstants, TurretConstants, DriveConstants, FieldConstants
+    public static class TransferConstants {
+        public static final String MOTOR_NAME = "transfer";
+        public static final double RUN_POWER = 1.0;
+        public static final double REVERSE_POWER = -1.0;
+    }
+
+    // TODO: TurretConstants, DriveConstants, FieldConstants
 }
