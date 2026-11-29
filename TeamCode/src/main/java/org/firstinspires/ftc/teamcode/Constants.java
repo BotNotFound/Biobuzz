@@ -8,5 +8,10 @@ public class Constants {
         public static final double REVERSE_POWER = -1.0;
     }
 
-    // TODO: TransferConstants, ShooterConstants, TurretConstants, DriveConstants, FieldConstants
+    public static class ShooterConstants {
+        public static final String MOTOR_NAME = "shooter";
+        public static final double RUN_POWER = 1.0;
+    }
+
+    // TODO: TransferConstants, TurretConstants, DriveConstants, FieldConstants
 }
