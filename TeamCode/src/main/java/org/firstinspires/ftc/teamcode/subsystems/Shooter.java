@@ -45,7 +45,7 @@ public class Shooter {
     }
 
     // Toggle lets a single button edge flip between run()/stop() without the OpMode tracking
-    // last-button-state itself, replacing ShooterToggleOpMode's lastA/running fields.
+    // last-button-state itself, replacing ToggleOpMode's lastA/running fields.
     public Command toggle() {
         return isRunning() ? stop() : run();
     }
