@@ -31,7 +31,6 @@ public class Constants {
 
         // Built-in velocity PIDF. Tune F first (~32767 / max ticks/sec), then add a little P.
         public static final double P = 10.0;
-        public static final double I = 0.0;
         public static final double D = 0.0;
         public static final double F = 32767.0 / (MAX_RPM / 60.0 * TICKS_PER_REV);
     }

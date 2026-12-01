@@ -20,7 +20,7 @@ public class Shooter {
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         motor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
-            new PIDFCoefficients(ShooterConstants.P, ShooterConstants.I,
+            new PIDFCoefficients(ShooterConstants.P, 0.0, // no I term
                 ShooterConstants.D, ShooterConstants.F));
     }
 
