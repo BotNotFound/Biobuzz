@@ -20,11 +20,10 @@ public class Shooter {
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         motor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
-            new PIDFCoefficients(ShooterConstants.P, 0.0, // no I term
+            new PIDFCoefficients(ShooterConstants.P, 0.0,
                 ShooterConstants.D, ShooterConstants.F));
     }
 
-    // Closed-loop flywheel velocity using the SDK's built-in velocity PIDF.
     public Command run() {
         return Command.build()
             .setExecute(() -> {
@@ -55,7 +54,6 @@ public class Shooter {
         return running;
     }
 
-    // Shooter wheel RPM (after the pulley reduction).
     public double getRpm() {
         double motorRpm = motor.getVelocity() * 60.0 / ShooterConstants.TICKS_PER_REV;
         return motorRpm * ShooterConstants.WHEEL_RPM_PER_MOTOR_RPM;
@@ -66,7 +64,6 @@ public class Shooter {
             && Math.abs(getRpm() - ShooterConstants.TARGET_RPM) <= ShooterConstants.RPM_TOLERANCE;
     }
 
-    // Converts a wheel RPM to motor encoder ticks/sec.
     private static double rpmToTicksPerSecond(double wheelRpm) {
         double motorRpm = wheelRpm / ShooterConstants.WHEEL_RPM_PER_MOTOR_RPM;
         return motorRpm / 60.0 * ShooterConstants.TICKS_PER_REV;
