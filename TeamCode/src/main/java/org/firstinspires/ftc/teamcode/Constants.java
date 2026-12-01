@@ -13,6 +13,27 @@ public class Constants {
     public static class ShooterConstants {
         public static final String MOTOR_NAME = "shooter";
         public static final double RUN_POWER = 1.0;
+
+        // goBILDA Yellow Jacket encoder resolution at the output shaft. ASSUMPTION: 1:1 (6000 RPM)
+        // motor = 28 ticks/rev. Change for other ratios (e.g. 3.7:1 = 103.8, 5.2:1 = 145.1).
+        // 6000 RPM Yellow Jacket (1:1) = 28 ticks/rev at the motor shaft.
+        public static final double TICKS_PER_REV = 28;
+        public static final double MAX_RPM = 6000;
+        // 48-tooth motor pulley driving a 72-tooth shooter pulley: the wheel turns slower.
+        public static final double MOTOR_PULLEY_TEETH = 48;
+        public static final double WHEEL_PULLEY_TEETH = 72;
+        // Wheel RPM = motor RPM * MOTOR_PULLEY_TEETH / WHEEL_PULLEY_TEETH (max wheel RPM = 4000).
+        public static final double WHEEL_RPM_PER_MOTOR_RPM = MOTOR_PULLEY_TEETH / WHEEL_PULLEY_TEETH;
+        // Target and tolerance are in SHOOTER WHEEL RPM.
+        // TODO: tune the target wheel RPM on the robot.
+        public static final double TARGET_RPM = 2700;
+        public static final double RPM_TOLERANCE = 75;
+
+        // Built-in velocity PIDF. Tune F first (~32767 / max ticks/sec), then add a little P.
+        public static final double P = 10.0;
+        public static final double I = 0.0;
+        public static final double D = 0.0;
+        public static final double F = 32767.0 / (MAX_RPM / 60.0 * TICKS_PER_REV);
     }
 
     public static class TransferConstants {
