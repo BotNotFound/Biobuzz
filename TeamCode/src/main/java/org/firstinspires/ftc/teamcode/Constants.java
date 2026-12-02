@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Constants {
 
     public static class IntakeConstants {
         public static final String MOTOR_NAME = "intake";
+        public static final DcMotorSimple.Direction DIRECTION = DcMotorSimple.Direction.REVERSE;
         public static final double RUN_POWER = 1.0;
         public static final double REVERSE_POWER = -0.5;
     }

@@ -12,6 +12,7 @@ public class Intake {
 
     public Intake(HardwareMap hardwareMap) {
         motor = hardwareMap.get(DcMotor.class, IntakeConstants.MOTOR_NAME);
+        motor.setDirection(IntakeConstants.DIRECTION);
     }
 
     public Command run() {
