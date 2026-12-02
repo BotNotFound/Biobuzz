@@ -14,6 +14,7 @@ import org.firstinspires.ftc.teamcode.Constants.ControlConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
+import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
 public class RobotContainer {
     private enum Mode {
@@ -120,5 +121,14 @@ public class RobotContainer {
         if (activeCommand != null) {
             activeCommand.schedule();
         }
+    }
+
+    public void getAutoPose() {
+        follower.setPose(OpModeStorage.autonomousEndPose);
+        follower.update();
+    }
+
+    public void setAutoPose() {
+        OpModeStorage.autonomousEndPose = follower.pose();
     }
 }

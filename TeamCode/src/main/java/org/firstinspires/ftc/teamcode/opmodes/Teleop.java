@@ -16,6 +16,10 @@ public class Teleop extends OpMode {
     }
 
     @Override
+    public void start() {
+        robot.getAutoPose();
+    }
+    @Override
     public void loop() {
         robot.update();
     }
