@@ -5,8 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.RobotContainer;
 
-@TeleOp(name = "Drivetrain TeleOp")
-public class DrivetrainTeleop extends OpMode {
+@TeleOp(name = "TeleOp")
+public class Teleop extends OpMode {
 
     private RobotContainer robot;
 

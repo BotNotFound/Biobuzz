@@ -18,10 +18,9 @@ import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 public class RobotContainer {
     private enum Mode {
         NONE,
-        INTAKE_FORWARD,
-        INTAKE_REVERSE,
-        INTAKE_TRANSFER_SHOOTER,
-        REVERSE_TRANSFER_INTAKE
+        INTAKE,
+        OUTTAKE,
+        SHOOT
     }
 
     private final Gamepad driver;
@@ -75,22 +74,17 @@ public class RobotContainer {
     }
 
     // Controller 2:
-    //   RT: intake, transfer and shooter    RB: reverse transfer and intake
-    //   LT: intake forward                  LB: intake reverse
+    //   RT: Shoot
+    //   LT: Intake                 LB: Outtake
     // If several are held, the first one listed above wins.
     private void updateMechanisms() {
-        boolean rightTrigger = operator.right_trigger > ControlConstants.TRIGGER_THRESHOLD;
-        boolean leftTrigger = operator.left_trigger > ControlConstants.TRIGGER_THRESHOLD;
-
         Mode desired;
-        if (rightTrigger) {
-            desired = Mode.INTAKE_TRANSFER_SHOOTER;
-        } else if (operator.right_bumper) {
-            desired = Mode.REVERSE_TRANSFER_INTAKE;
-        } else if (leftTrigger) {
-            desired = Mode.INTAKE_FORWARD;
+        if (operator.right_trigger_pressed) {
+            desired = Mode.SHOOT;
+        } else if (operator.left_trigger_pressed) {
+            desired = Mode.INTAKE;
         } else if (operator.left_bumper) {
-            desired = Mode.INTAKE_REVERSE;
+            desired = Mode.OUTTAKE;
         } else {
             desired = Mode.NONE;
         }
@@ -110,17 +104,14 @@ public class RobotContainer {
         }
 
         switch (desired) {
-            case INTAKE_FORWARD:
-                activeCommand = intake.run();
+            case INTAKE:
+                activeCommand = parallel(intake.run(), transfer.run());
                 break;
-            case INTAKE_REVERSE:
+            case OUTTAKE:
                 activeCommand = intake.reverse();
                 break;
-            case INTAKE_TRANSFER_SHOOTER:
+            case SHOOT:
                 activeCommand = parallel(intake.run(), transfer.run(), shooter.run());
-                break;
-            case REVERSE_TRANSFER_INTAKE:
-                activeCommand = parallel(transfer.reverse(), intake.reverse());
                 break;
             default:
                 break;
