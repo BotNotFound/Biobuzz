@@ -49,5 +49,9 @@ public class Constants {
         public static final double ENDSTOP_SWITCH_DEGREES = 10;
     }
 
+    public static class ControlConstants {
+        public static final double TRIGGER_THRESHOLD = 0.5;
+    }
+
     // TODO: DriveConstants, FieldConstants
 }

@@ -1,33 +1,27 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.pedropathing.drivetrain.DrivePowers;
-import com.pedropathing.follower.ManualDrive;
 
-import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.RobotContainer;
 
 @TeleOp(name = "Drivetrain TeleOp")
 public class DrivetrainTeleop extends OpMode {
 
-    private Follower follower;
+    private RobotContainer robot;
 
     @Override
     public void init() {
-        follower = Constants.create(hardwareMap);
+        robot = new RobotContainer(hardwareMap, gamepad1, gamepad2);
     }
 
     @Override
     public void loop() {
-        DrivePowers powers = ManualDrive.fieldCentric(
-                -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
-                gamepad1.right_stick_x,
-                follower.pose().heading()
-        );
+        robot.update();
+    }
 
-        follower.manual(powers);
-        follower.update();
+    @Override
+    public void stop() {
+        robot.stop();
     }
 }
