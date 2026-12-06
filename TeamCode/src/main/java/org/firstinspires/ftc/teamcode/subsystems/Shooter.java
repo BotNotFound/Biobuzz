@@ -13,7 +13,7 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 public class Shooter {
     private final DcMotorEx motor;
     private boolean running = false;
-
+;
     public Shooter(HardwareMap hardwareMap) {
         motor = hardwareMap.get(DcMotorEx.class, ShooterConstants.MOTOR_NAME);
         motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
