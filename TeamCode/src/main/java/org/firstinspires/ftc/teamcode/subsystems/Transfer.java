@@ -12,6 +12,7 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 public class Transfer {
     private final DcMotor motor;
     private final Servo gate;
+    private boolean gateLatched = false;
 
     public Transfer(HardwareMap hardwareMap) {
         motor = hardwareMap.get(DcMotor.class, TransferConstants.MOTOR_NAME);
@@ -22,18 +23,15 @@ public class Transfer {
     // Gate stays enabled (blocking) until the shooter first reaches speed, then latches
     // disabled (open) so RPM dips from the PID don't re-close it. Re-enables when the command ends.
     public Command gate(BooleanSupplier shooterAtSpeed) {
-        final boolean[] latched = {false};
         return Command.build()
                 .setExecute(() -> {
-                    if (!latched[0] && shooterAtSpeed.getAsBoolean()) {
-                        latched[0] = true;
+                    if (!gateLatched && shooterAtSpeed.getAsBoolean()) {
+                        gateLatched = true;
+                        gate.setPosition(TransferConstants.GATE_DISABLED_POSITION);
                     }
-                    gate.setPosition(latched[0]
-                            ? TransferConstants.GATE_DISABLED_POSITION
-                            : TransferConstants.GATE_ENABLED_POSITION);
                 })
                 .setEnd(endCondition -> {
-                    latched[0] = false;
+                    gateLatched = false;
                     gate.setPosition(TransferConstants.GATE_ENABLED_POSITION);
                 })
                 .requiring(gate);
