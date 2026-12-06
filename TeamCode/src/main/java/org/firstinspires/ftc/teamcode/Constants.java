@@ -34,6 +34,11 @@ public class Constants {
         public static final String MOTOR_NAME = "transfer";
         public static final double RUN_POWER = 1.0;
         public static final double REVERSE_POWER = -0.5;
+
+        public static final String GATE_SERVO_NAME = "gate";
+        // Enabled = blocking shots, disabled = open.
+        public static final double GATE_ENABLED_POSITION = 0.0;
+        public static final double GATE_DISABLED_POSITION = 0.5;
     }
 
     public static class TurretConstants {
