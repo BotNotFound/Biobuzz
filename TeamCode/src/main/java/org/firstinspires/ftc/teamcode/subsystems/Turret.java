@@ -67,17 +67,17 @@ public class Turret {
             -travelTo(TurretConstants.RIGHT_ENDSTOP_DEGREES),
             travelTo(TurretConstants.LEFT_ENDSTOP_DEGREES));
 
-        double position = toServoPosition(targetAngle);
-        servo1.setPosition(position);
-        servo2.setPosition(position);
+        servo1.setPosition(toServoPosition(targetAngle, TurretConstants.SERVO_1_TRIM_DEGREES));
+        servo2.setPosition(toServoPosition(targetAngle, TurretConstants.SERVO_2_TRIM_DEGREES));
     }
 
     public static double toServoDegrees(double turretDegrees) {
         return turretDegrees * TurretConstants.SERVO_DEGREES_PER_TURRET_DEGREE;
     }
 
-    public static double toServoPosition(double turretDegrees) {
-        double offset = toServoDegrees(turretDegrees) / TurretConstants.SERVO_RANGE_DEGREES;
+    public static double toServoPosition(double turretDegrees, double trimServoDegrees) {
+        double offset = (toServoDegrees(turretDegrees) + trimServoDegrees)
+            / TurretConstants.SERVO_RANGE_DEGREES;
         return Range.clip(0.5 + offset, 0, 1);
     }
 
