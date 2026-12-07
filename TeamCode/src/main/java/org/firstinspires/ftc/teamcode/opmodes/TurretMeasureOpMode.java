@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 public class TurretMeasureOpMode extends OpMode {
     private static final double FINE_STEP_DEGREES = 2;
     private static final double COARSE_STEP_DEGREES = 10;
-    private static final double TRIM_STEP_SERVO_DEGREES = 0.5;
+    private static final double TRIM_STEP_SERVO_DEGREES = 1.8; // half the servo's 4 us deadband
 
     private ServoImplEx servo1;
     private ServoImplEx servo2;
