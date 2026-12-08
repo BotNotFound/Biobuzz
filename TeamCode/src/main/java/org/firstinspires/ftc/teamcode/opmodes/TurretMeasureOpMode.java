@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 // Lines up the two turret servos and checks the endstops. It ignores the endstop limits, so stop
 // before the turret reaches a hard stop. Angles shown are commanded; the servos report no feedback.
-@TeleOp(name = "Turret Measure")
+@TeleOp(name = "Turret Measure", group = "util")
 public class TurretMeasureOpMode extends OpMode {
     private static final double FINE_STEP_DEGREES = 2;
     private static final double COARSE_STEP_DEGREES = 10;

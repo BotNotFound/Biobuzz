@@ -51,9 +51,9 @@ public class Constants {
         public static final double SERVO_DEGREES_PER_TURRET_DEGREE = 2.75;
         public static final Servo.Direction SERVO_1_DIRECTION = Servo.Direction.FORWARD;
         public static final Servo.Direction SERVO_2_DIRECTION = Servo.Direction.FORWARD;
-        // Total turret travel of 540 degrees, centered on forward.
-        public static final double LEFT_ENDSTOP_DEGREES = 270;
-        public static final double RIGHT_ENDSTOP_DEGREES = 270;
+        // Total turret travel of 360 degrees, centered on forward.
+        public static final double LEFT_ENDSTOP_DEGREES = 180;
+        public static final double RIGHT_ENDSTOP_DEGREES = 180;
         // Per-servo correction in servo degrees, so the two servos agree on where the turret
         // is. Find these with TurretMeasureOpMode.
         public static final double SERVO_1_TRIM_DEGREES = 0;
