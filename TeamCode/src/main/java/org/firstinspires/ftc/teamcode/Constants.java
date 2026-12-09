@@ -61,6 +61,19 @@ public class Constants {
         public static final double ENDSTOP_SWITCH_DEGREES = 10;
     }
 
+    public static class AutoConstants {
+        // Intake/transfer power used to hold balls while the gate is closed.
+        public static final double HOLD_POWER = 0.1;
+        public static final double SHOT_MS = 2000;
+        // Time spent driving with the shooter spinning up before the first shot in HiveShoot.
+        public static final double SPIN_UP_MS = 2000;
+        public static final double BALL_WAIT_MS = 1000;
+        // If the shooter is not at speed this long into a shot window, open the gate anyway.
+        public static final double GATE_TIMEOUT_MS = 1000;
+        public static final double TURRET_FORWARD_DEGREES = 0;
+        public static final double TURRET_BACK_DEGREES = 180;
+    }
+
     public static class ControlConstants {
         public static final double TRIGGER_THRESHOLD = 0.5;
     }
