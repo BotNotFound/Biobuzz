@@ -25,9 +25,29 @@ public class Constants {
         public static final double TARGET_RPM = 2700;
         public static final double RPM_TOLERANCE = 75;
 
-        public static final double P = 10.0;
+        // The speed the motor actually reaches under flywheel load, NOT its no-load free speed.
+        // F is a feedforward -- it converts the target into the duty needed to hold it -- so it
+        // has to be calibrated against the loaded speed. Using MAX_RPM (6000) here was the bug
+        // that stopped the gate ever opening: F * target commanded only ~0.675 duty where the
+        // loaded flywheel needs ~0.72, and with I = 0 the shortfall left atSpeed() permanently
+        // false, 102 wheel rpm short of a 75 rpm tolerance.
+        // MEASURE THIS ON THE ROBOT: run the shooter at full power and read the steady motor rpm.
+        public static final double LOADED_MAX_RPM = 5600;
+
+        // Velocity control needs the feedforward: holding a steady speed needs steady duty, and
+        // P alone can only produce duty proportional to error, so it would have to run a large
+        // error (or an absurd gain) to hold speed. F does the work and P trims what is left.
+        // Measured in FTCSim 2026-12-06 (plateau against the 2700 target, 75 rpm tolerance):
+        //   F=11.70 (no-load), P=10   -> 2598, 102 short, atSpeed NEVER, gate NEVER opened
+        //   F=0,              P=1200  -> 2672,  28 short, atSpeed 1.83 s   (works, silly gains)
+        //   F=12.54,          P=10    -> 2696,   4 short, atSpeed 2.67 s
+        //   F=12.54,          P=50    -> 2701,  -1 short, atSpeed 1.92 s   <- this one
+        public static final double P = 50.0;
+        // D is 0: the sim measured it inert (0 and 20 identical -- nothing to damp, and the
+        // simulated velocity is noiseless). Raise it only if the real flywheel rings, and watch
+        // for encoder-noise amplification.
         public static final double D = 0.0;
-        public static final double F = 32767.0 / (MAX_RPM / 60.0 * TICKS_PER_REV);
+        public static final double F = 32767.0 / (LOADED_MAX_RPM / 60.0 * TICKS_PER_REV);
     }
 
     public static class TransferConstants {
