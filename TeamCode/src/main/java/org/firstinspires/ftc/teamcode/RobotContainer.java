@@ -12,9 +12,11 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.Constants.ControlConstants;
+import org.firstinspires.ftc.teamcode.Constants.FieldConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
 public class RobotContainer {
@@ -32,6 +34,7 @@ public class RobotContainer {
     private final Intake intake;
     private final Transfer transfer;
     private final Shooter shooter;
+    private final Turret turret;
 
     private Mode mode = Mode.NONE;
     private int headingResets = 0;
@@ -46,6 +49,9 @@ public class RobotContainer {
         intake = new Intake(hardwareMap);
         transfer = new Transfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
+        turret = new Turret(hardwareMap);
+        // Track the hive for the whole TeleOp; A switches the aim between 0 and 180 degrees.
+        turret.aimAt(follower::pose, FieldConstants.HIVE_TARGET).schedule();
     }
 
     public void update() {
@@ -90,8 +96,13 @@ public class RobotContainer {
     // Controller 2:
     //   RT: Shoot
     //   LT: Intake                 LB: Outtake
+    //   A: Flip turret 180 degrees
     // If several are held, the first one listed above wins.
     private void updateMechanisms() {
+        if (operator.aWasPressed()) {
+            turret.flip();
+        }
+
         Mode desired;
         if (operator.right_trigger_pressed) {
             desired = Mode.SHOOT;

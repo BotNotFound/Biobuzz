@@ -98,5 +98,11 @@ public class Constants {
         public static final double TRIGGER_THRESHOLD = 0.5;
     }
 
-    // TODO: DriveConstants, FieldConstants
+    public static class FieldConstants {
+        // TODO: placeholder (field center). Set to the real hive position in Pedro coordinates.
+        public static final com.pedropathing.math.Pose HIVE_TARGET =
+            new com.pedropathing.math.Pose(72, 72, 0);
+    }
+
+    // TODO: DriveConstants
 }

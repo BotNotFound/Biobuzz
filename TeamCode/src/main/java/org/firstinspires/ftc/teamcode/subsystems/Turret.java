@@ -18,6 +18,7 @@ public class Turret {
     private final ServoImplEx servo1;
     private final ServoImplEx servo2;
     private double targetAngle = 0;
+    private boolean backAim = false;
 
     public Turret(HardwareMap hardwareMap) {
         servo1 = createServo(hardwareMap,
@@ -44,12 +45,28 @@ public class Turret {
         return instant(() -> setAngle(targetAngle + degrees)).requiring(servo1, servo2);
     }
 
+    /**
+     * Toggles which side the turret aims from (0 or 180 degrees). Does not move the servos
+     * itself, so it won't cancel a running aimAt, which applies the new side on its next loop.
+     */
+    public void flip() {
+        backAim = !backAim;
+    }
+
+    public boolean isBackAim() {
+        return backAim;
+    }
+
+    private double aimOffset() {
+        return backAim ? 180 : 0;
+    }
+
     public Command aimAt(Supplier<Pose> robotPose, Pose target) {
         return Command.build()
             .setExecute(() -> {
                 Pose robot = robotPose.get();
                 double fieldAngle = Math.atan2(target.y() - robot.y(), target.x() - robot.x());
-                setAngle(Math.toDegrees(fieldAngle - robot.heading()));
+                setAngle(Math.toDegrees(fieldAngle - robot.heading()) + aimOffset());
             })
             .setDone(() -> false)
             .requiring(servo1, servo2);
