@@ -16,8 +16,12 @@ public class Intake {
     }
 
     public Command run() {
+        return run(IntakeConstants.RUN_POWER);
+    }
+
+    public Command run(double power) {
         return Command.build()
-            .setExecute(() -> motor.setPower(IntakeConstants.RUN_POWER))
+            .setExecute(() -> motor.setPower(power))
             .setEnd(endCondition -> motor.setPower(0))
             .requiring(motor);
     }

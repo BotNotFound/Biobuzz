@@ -5,6 +5,7 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.math.Pose;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -33,6 +34,7 @@ public class RobotContainer {
     private final Shooter shooter;
 
     private Mode mode = Mode.NONE;
+    private int headingResets = 0;
     private Command activeCommand = null;
 
     public RobotContainer(HardwareMap hardwareMap, Gamepad driver, Gamepad operator) {
@@ -57,16 +59,27 @@ public class RobotContainer {
         Scheduler.execute();
     }
 
+    public int headingResets() {
+        return headingResets;
+    }
+
     public Follower follower() {
         return follower;
     }
 
     // Controller 1: left stick = motion, right stick = rotation, both field centric.
+    //   START: reset heading. Face the robot straight away from the driver, then press it.
     private void updateDrive() {
+        if (driver.startWasPressed()) {
+            Pose pose = follower.pose();
+            follower.setPose(new Pose(pose.x(), pose.y(), 0));
+            headingResets++;
+        }
+
         DrivePowers powers = ManualDrive.fieldCentric(
                 -driver.left_stick_y,
-                driver.left_stick_x,
-                driver.right_stick_x,
+                -driver.left_stick_x,
+                -driver.right_stick_x,
                 follower.pose().heading()
         );
 

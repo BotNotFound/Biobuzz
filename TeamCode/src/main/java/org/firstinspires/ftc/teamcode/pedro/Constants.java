@@ -31,14 +31,13 @@ public class Constants {
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        c.xPodOffset.set(-0.3240116750161479);
-        c.yPodOffset.set(-4.030294042872632);
+        c.xPodOffset.set(0.0);
+        c.yPodOffset.set(-4.37);
         c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
         c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
         c.globalDistanceUnit.set(DistanceUnit.INCH);
         c.offsetUnits.set(DistanceUnit.INCH);
     });
-
     // TODO: Run ForesightTuner and replace every placeholder value below. Only needed for path
     // following; manual teleop driving does not depend on these.
     public static ForesightConfig foresightConfig = new ForesightConfig(c -> {

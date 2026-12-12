@@ -38,8 +38,12 @@ public class Transfer {
     }
 
     public Command run() {
+        return run(TransferConstants.RUN_POWER);
+    }
+
+    public Command run(double power) {
         return Command.build()
-                .setExecute(() -> motor.setPower(TransferConstants.RUN_POWER))
+                .setExecute(() -> motor.setPower(power))
                 .setEnd(endCondition -> motor.setPower(0))
                 .requiring(motor);
     }
