@@ -163,7 +163,7 @@ public class RobotContainer {
                 activeCommand = parallel(intake.run(), transfer.run());
                 break;
             case OUTTAKE:
-                activeCommand = intake.reverse();
+                activeCommand = parallel(intake.reverse(), transfer.reverse());
                 break;
             case SHOOT:
                 activeCommand = parallel(intake.run(), transfer.runWhenGateOpen(), shooter.run(),

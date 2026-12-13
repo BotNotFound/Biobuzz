@@ -22,7 +22,7 @@ public class Constants {
         public static final double WHEEL_PULLEY_TEETH = 72;
         public static final double WHEEL_RPM_PER_MOTOR_RPM = MOTOR_PULLEY_TEETH / WHEEL_PULLEY_TEETH;
         // TODO: tune the target wheel RPM on the robot.
-        public static final double TARGET_RPM = 3000;
+        public static final double TARGET_RPM = 3300;
         public static final double RPM_TOLERANCE = 75;
 
         // The speed the motor actually reaches under flywheel load, NOT its no-load free speed.
