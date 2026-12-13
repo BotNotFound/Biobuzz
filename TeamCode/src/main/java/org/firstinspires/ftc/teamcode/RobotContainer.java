@@ -247,13 +247,17 @@ public class RobotContainer {
     }
 
     public void getAutoPose() {
-        Pose autoPose = OpModeStorage.autonomousEndPose;
+        Pose autoPose = OpModeStorage.load();
+        if (autoPose == null) {
+            autoPose = FieldConstants.DEFAULT_START;
+            startPoseSource = "DEFAULT (" + OpModeStorage.lastLoadSource() + ")";
+        } else {
+            startPoseSource = String.format("AUTO from %s (%.1f, %.1f, %.0f deg)",
+                    OpModeStorage.lastLoadSource(), autoPose.x(), autoPose.y(),
+                    Math.toDegrees(autoPose.heading()));
+        }
         if (!PoseSync.apply(follower, autoPose)) {
             startPoseSource += " - NOT ACCEPTED by Pinpoint";
         }
-    }
-
-    public void setAutoPose() {
-        OpModeStorage.autonomousEndPose = follower.pose();
     }
 }
