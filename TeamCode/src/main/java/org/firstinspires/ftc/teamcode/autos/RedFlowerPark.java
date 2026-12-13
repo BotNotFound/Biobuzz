@@ -22,19 +22,38 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.util.FieldGeometry;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
-@Autonomous(name = "FlowerPark", group = "Autonomous")
-public class FlowerPark extends LinearOpMode {
+@Autonomous(name = "RedFlowerPark", group = "Autonomous")
+public class RedFlowerPark extends LinearOpMode {
 
     private Follower follower;
     private AutoRoutines routines;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(8.2754, 33.6768, 90);
-    private final Pose parkPath = poseFactory.of(12.4309, 91.5193, 0);
-    private final Pose parkPathControl1 = poseFactory.of(37.7311, 30.1834, 0);
+    private final boolean blue;
+    private final Pose start;
+    private final Pose parkPath;
+    private final Pose parkPathControl1;
+
+    public RedFlowerPark() {
+        this(false);
+    }
+
+    /** Use blue = true for the Blue alliance: every pose is mirrored across the field. */
+    protected RedFlowerPark(boolean blue) {
+        this.blue = blue;
+        start = p(8.2754, 33.6768, 90);
+        parkPath = p(12.4309, 91.5193, 0);
+        parkPathControl1 = p(37.7311, 30.1834, 0);
+    }
+
+    private Pose p(double x, double y, double headingDegrees) {
+        Pose pose = poseFactory.of(x, y, headingDegrees);
+        return blue ? FieldGeometry.mirror(pose) : pose;
+    }
 
     // Autonomous routine
     public Command autoRoutine() {

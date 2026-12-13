@@ -99,9 +99,30 @@ public class Constants {
     }
 
     public static class FieldConstants {
-        // TODO: placeholder (field center). Set to the real hive position in Pedro coordinates.
-        public static final com.pedropathing.math.Pose HIVE_TARGET =
-            new com.pedropathing.math.Pose(72, 72, 0);
+        // Pedro coordinates (inches): (0,0) is the bottom left of the field, (142,142) the top
+        // right. RED_HIVE_LOWER is measured on the field; the other cells are derived from it by
+        // mirroring across the field centerlines (x -> 142 - x, y -> 142 - y).
+        public static final double FIELD_SIZE = 142;
+
+        // TeleOp start poses when no autonomous has run: Red in the bottom left corner, Blue in
+        // the top right corner.
+        public static final com.pedropathing.math.Pose RED_DEFAULT_START =
+            new com.pedropathing.math.Pose(0, 0, 0);
+        public static final com.pedropathing.math.Pose BLUE_DEFAULT_START =
+            new com.pedropathing.math.Pose(FIELD_SIZE, FIELD_SIZE, 0);
+        public static final com.pedropathing.math.Pose RED_HIVE_LOWER =
+            new com.pedropathing.math.Pose(57.55, 50, 0);
+        public static final com.pedropathing.math.Pose RED_HIVE_UPPER =
+            new com.pedropathing.math.Pose(57.55, FIELD_SIZE - 50, 0);
+        public static final com.pedropathing.math.Pose BLUE_HIVE_LOWER =
+            new com.pedropathing.math.Pose(FIELD_SIZE - 57.55, 50, 0);
+        public static final com.pedropathing.math.Pose BLUE_HIVE_UPPER =
+            new com.pedropathing.math.Pose(FIELD_SIZE - 57.55, FIELD_SIZE - 50, 0);
+
+        // The cell the turret aims at. At match start the Red hive's lower cell and the Blue
+        // hive's upper cell are tilted up, so those are the defaults.
+        public static final com.pedropathing.math.Pose RED_HIVE = RED_HIVE_LOWER;
+        public static final com.pedropathing.math.Pose BLUE_HIVE = BLUE_HIVE_UPPER;
     }
 
     // TODO: DriveConstants

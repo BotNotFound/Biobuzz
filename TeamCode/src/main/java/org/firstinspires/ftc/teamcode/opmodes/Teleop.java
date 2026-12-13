@@ -4,13 +4,17 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.RobotContainer;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-@TeleOp(name = "TeleOp")
-public class Teleop extends OpMode {
+public abstract class Teleop extends OpMode {
+
+    private final RobotContainer.Alliance alliance;
+
+    protected Teleop(RobotContainer.Alliance alliance) {
+        this.alliance = alliance;
+    }
 
     private RobotContainer robot;
 
@@ -20,7 +24,7 @@ public class Teleop extends OpMode {
         if (dashboard != null) {
             telemetry = new MultipleTelemetry(telemetry, dashboard.getTelemetry());
         }
-        robot = new RobotContainer(hardwareMap, gamepad1, gamepad2);
+        robot = new RobotContainer(hardwareMap, gamepad1, gamepad2, alliance);
     }
 
     @Override
@@ -39,6 +43,8 @@ public class Teleop extends OpMode {
         telemetry.addData("x / y (in)", "%.1f / %.1f", pose.x(), pose.y());
         telemetry.addData("heading resets (START)", robot.headingResets());
         telemetry.addData("turret mode", robot.isTurretHoldingZero() ? "HOLD 0" : "AUTO AIM");
+        telemetry.addData("turret aims at hive", robot.aimedHiveName()
+            + (robot.isAimingOtherHive() ? " (other alliance)" : " (own)"));
         telemetry.addData("turret target (deg)", "%.1f", robot.turret().getTargetAngle());
         telemetry.addData("shooter running", shooter.isRunning());
         telemetry.addData("shooter wheel rpm", Math.round(shooter.getRpm()));
