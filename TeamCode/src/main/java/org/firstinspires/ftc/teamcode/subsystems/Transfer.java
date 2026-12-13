@@ -8,6 +8,8 @@ import java.util.function.BooleanSupplier;
 import org.firstinspires.ftc.teamcode.Constants.TransferConstants;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitUntil;
+import static com.pedropathing.ivy.groups.Groups.sequential;
 
 public class Transfer {
     private final DcMotor motor;
@@ -37,8 +39,17 @@ public class Transfer {
                 .requiring(gate);
     }
 
+    public boolean isGateOpen() {
+        return gateLatched;
+    }
+
     public Command run() {
         return run(TransferConstants.RUN_POWER);
+    }
+
+    /** Waits until the gate has opened, then runs the transfer. */
+    public Command runWhenGateOpen() {
+        return sequential(waitUntil(this::isGateOpen), run());
     }
 
     public Command run(double power) {

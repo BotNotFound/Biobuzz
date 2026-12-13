@@ -91,9 +91,12 @@ public class Shooter {
         return targetRpm;
     }
 
+    public double getMotorRpm() {
+        return motor.getVelocity() * 60.0 / ShooterConstants.TICKS_PER_REV;
+    }
+
     public double getRpm() {
-        double motorRpm = motor.getVelocity() * 60.0 / ShooterConstants.TICKS_PER_REV;
-        return motorRpm * ShooterConstants.WHEEL_RPM_PER_MOTOR_RPM;
+        return getMotorRpm() * ShooterConstants.WHEEL_RPM_PER_MOTOR_RPM;
     }
 
     public boolean atSpeed() {

@@ -66,7 +66,7 @@ public class AutoRoutines {
         return sequential(
                 instant(shotTimer::reset),
                 deadline(waitMs(AutoConstants.SHOT_MS),
-                        parallel(intake.run(), transfer.run(),
+                        parallel(intake.run(), transfer.runWhenGateOpen(),
                                 transfer.gate(() -> shooter.atSpeed()
                                         || shotTimer.milliseconds() > AutoConstants.GATE_TIMEOUT_MS))));
     }

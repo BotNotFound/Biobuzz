@@ -22,7 +22,7 @@ public class Constants {
         public static final double WHEEL_PULLEY_TEETH = 72;
         public static final double WHEEL_RPM_PER_MOTOR_RPM = MOTOR_PULLEY_TEETH / WHEEL_PULLEY_TEETH;
         // TODO: tune the target wheel RPM on the robot.
-        public static final double TARGET_RPM = 2500;
+        public static final double TARGET_RPM = 3000;
         public static final double RPM_TOLERANCE = 75;
 
         // The speed the motor actually reaches under flywheel load, NOT its no-load free speed.
@@ -32,7 +32,7 @@ public class Constants {
         // loaded flywheel needs ~0.72, and with I = 0 the shortfall left atSpeed() permanently
         // false, 102 wheel rpm short of a 75 rpm tolerance.
         // MEASURE THIS ON THE ROBOT: run the shooter at full power and read the steady motor rpm.
-        public static final double LOADED_MAX_RPM = 5600;
+        public static final double LOADED_MAX_RPM = 5190; // measured 3460 wheel rpm * 1.5
 
         // Velocity control needs the feedforward: holding a steady speed needs steady duty, and
         // P alone can only produce duty proportional to error, so it would have to run a large

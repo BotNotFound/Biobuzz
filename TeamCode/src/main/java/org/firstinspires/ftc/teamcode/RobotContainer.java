@@ -35,10 +35,12 @@ public class RobotContainer {
     private final Transfer transfer;
     private final Shooter shooter;
     private final Turret turret;
+    private final Command turretAimCommand;
 
     private Mode mode = Mode.NONE;
     private int headingResets = 0;
     private Command activeCommand = null;
+    private boolean turretHoldingZero = true;
 
     public RobotContainer(HardwareMap hardwareMap, Gamepad driver, Gamepad operator) {
         this.driver = driver;
@@ -50,8 +52,9 @@ public class RobotContainer {
         transfer = new Transfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
-        // Track the hive for the whole TeleOp; A switches the aim between 0 and 180 degrees.
-        turret.aimAt(follower::pose, FieldConstants.HIVE_TARGET).schedule();
+        turretAimCommand = turret.aimAt(follower::pose, FieldConstants.HIVE_TARGET);
+        // By default, hold 0 degrees; X toggles between holding 0 and tracking the hive (operating normally).
+        turret.turnTo(0).schedule();
     }
 
     public void update() {
@@ -69,8 +72,24 @@ public class RobotContainer {
         return headingResets;
     }
 
+    public boolean isTurretHoldingZero() {
+        return turretHoldingZero;
+    }
+
     public Follower follower() {
         return follower;
+    }
+
+    public Shooter shooter() {
+        return shooter;
+    }
+
+    public Turret turret() {
+        return turret;
+    }
+
+    public String modeName() {
+        return mode.name();
     }
 
     // Controller 1: left stick = motion, right stick = rotation, both field centric.
@@ -97,8 +116,19 @@ public class RobotContainer {
     //   RT: Shoot
     //   LT: Intake                 LB: Outtake
     //   A: Flip turret 180 degrees
+    //   X: Toggle turret hold 0 / normal operation
     // If several are held, the first one listed above wins.
     private void updateMechanisms() {
+        if (operator.xWasPressed()) {
+            turretHoldingZero = !turretHoldingZero;
+            if (turretHoldingZero) {
+                turretAimCommand.cancel();
+                turret.turnTo(0).schedule();
+            } else {
+                turretAimCommand.schedule();
+            }
+        }
+
         if (operator.aWasPressed()) {
             turret.flip();
         }
@@ -136,7 +166,7 @@ public class RobotContainer {
                 activeCommand = intake.reverse();
                 break;
             case SHOOT:
-                activeCommand = parallel(intake.run(), transfer.run(), shooter.run(),
+                activeCommand = parallel(intake.run(), transfer.runWhenGateOpen(), shooter.run(),
                         transfer.gate(shooter::atSpeed));
                 break;
             default:
