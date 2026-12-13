@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.autos;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -13,6 +14,7 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.commands.AutoRoutines;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -20,29 +22,19 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
-@Autonomous(name = "RedHivePark", group = "Autonomous")
-public class RedHivePark extends AllianceAuto {
+@Autonomous(name = "AltFlowerPark", group = "Autonomous")
+public class AltFlowerPark extends LinearOpMode {
 
     private Follower follower;
     private AutoRoutines routines;
 
-    private final Pose start;
-    private final Pose parkPath;
-    private final Pose parkPathControl1;
+    private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    public RedHivePark() {
-        this(Alliance.RED);
-    }
-
-    protected RedHivePark(Alliance alliance) {
-        super(alliance);
-        start = p(58.6083, 8.0208, 90);
-        parkPath = p(13.2143, 94.457, 90);
-        parkPathControl1 = p(13.8377, 36.2547, 0);
-    }
+    private final Pose start = poseFactory.of(59, 133.9509, 90);
+    private final Pose parkPath = poseFactory.of(14.1936, 119.3296, 270);
+    private final Pose parkPathControl1 = poseFactory.of(76.3131, 103.6263, 0);
 
     // Autonomous routine
     public Command autoRoutine() {

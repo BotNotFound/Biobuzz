@@ -101,38 +101,19 @@ public class Constants {
 
     public static class FieldConstants {
         // Pedro coordinates (inches): (0,0) is the bottom left of the field, (142,142) the top
-        // right. RED_HIVE_LOWER is measured on the field; the other cells are derived from it by
-        // mirroring across the field centerlines (x -> 142 - x, y -> 142 - y).
-        public static final double FIELD_SIZE = 142;
+        // right. The robot always uses Red-alliance coordinates, whichever alliance it is on.
 
-        // Pose the robot is reset to when both drivers press D-pad up in the corner: Red in the
-        // bottom left facing straight up the field (90 degrees), Blue in the top right facing
-        // straight down (270 degrees, the point mirror of Red). The turret aim is computed from
-        // this pose, so it needs no separate angle.
-        public static final Pose RED_RESET_POSE =
-            new Pose(2, 2, Math.toRadians(90));
-        public static final Pose BLUE_RESET_POSE =
-            new Pose(140, 140, Math.toRadians(270));
+        // Hive cells the turret aims at; gamepad 2 Y switches between them. The lower cell is
+        // measured on the field.
+        public static final Pose HIVE_LOWER = new Pose(57.55, 50, 0);
+        public static final Pose HIVE_UPPER = new Pose(57.55, 92, 0);
 
-        // TeleOp start poses when no autonomous has run: Red in the bottom left corner, Blue in
-        // the top right corner.
-        public static final Pose RED_DEFAULT_START =
-            new Pose(0, 0, 0);
-        public static final Pose BLUE_DEFAULT_START =
-            new Pose(FIELD_SIZE, FIELD_SIZE, 0);
-        public static final Pose RED_HIVE_LOWER =
-            new Pose(57.55, 50, 0);
-        public static final Pose RED_HIVE_UPPER =
-            new Pose(57.55, FIELD_SIZE - 50, 0);
-        public static final Pose BLUE_HIVE_LOWER =
-            new Pose(FIELD_SIZE - 57.55, 50, 0);
-        public static final Pose BLUE_HIVE_UPPER =
-            new Pose(FIELD_SIZE - 57.55, FIELD_SIZE - 50, 0);
+        // Pose the robot is reset to when both drivers press D-pad up: bottom left corner,
+        // facing straight up the field.
+        public static final Pose RESET_POSE = new Pose(2, 2, Math.toRadians(90));
 
-        // The cell the turret aims at. At match start the Red hive's lower cell and the Blue
-        // hive's upper cell are tilted up, so those are the defaults.
-        public static final Pose RED_HIVE = RED_HIVE_LOWER;
-        public static final Pose BLUE_HIVE = BLUE_HIVE_UPPER;
+        // TeleOp start pose when no autonomous has run.
+        public static final Pose DEFAULT_START = new Pose(0, 0, 0);
     }
 
     // TODO: DriveConstants

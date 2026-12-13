@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.autos;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -13,6 +14,7 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.commands.AutoRoutines;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -20,29 +22,19 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
-@Autonomous(name = "RedFlowerPark", group = "Autonomous")
-public class RedFlowerPark extends AllianceAuto {
+@Autonomous(name = "FlowerPark", group = "Autonomous")
+public class FlowerPark extends LinearOpMode {
 
     private Follower follower;
     private AutoRoutines routines;
 
-    private final Pose start;
-    private final Pose parkPath;
-    private final Pose parkPathControl1;
+    private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    public RedFlowerPark() {
-        this(Alliance.RED);
-    }
-
-    protected RedFlowerPark(Alliance alliance) {
-        super(alliance);
-        start = p(8.2754, 33.6768, 90);
-        parkPath = p(12.4309, 91.5193, 0);
-        parkPathControl1 = p(37.7311, 30.1834, 0);
-    }
+    private final Pose start = poseFactory.of(8.2754, 33.6768, 90);
+    private final Pose parkPath = poseFactory.of(12.4309, 91.5193, 0);
+    private final Pose parkPathControl1 = poseFactory.of(37.7311, 30.1834, 0);
 
     // Autonomous routine
     public Command autoRoutine() {

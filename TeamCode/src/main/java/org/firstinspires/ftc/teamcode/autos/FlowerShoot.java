@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.autos;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -13,6 +14,7 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.commands.AutoRoutines;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -20,55 +22,32 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
-@Autonomous(name = "RedFlowerShoot", group = "Autonomous")
-public class RedFlowerShoot extends AllianceAuto {
+@Autonomous(name = "FlowerShoot", group = "Autonomous")
+public class FlowerShoot extends LinearOpMode {
 
     private Follower follower;
     private AutoRoutines routines;
 
-    private final Pose start;
-    private final Pose park;
-    private final Pose hiveStart;
-    private final Pose hive;
-    private final Pose collectionStart;
-    private final Pose collection;
-    private final Pose collectionControl1;
-    private final Pose ball1;
-    private final Pose ball2;
-    private final Pose ball3;
-    private final Pose ball4;
-    private final Pose halfHiveStart;
-    private final Pose halfHive;
-    private final Pose halfHiveControl1;
-    private final Pose halfHiveControl2;
-    private final Pose park_2;
+    private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    public RedFlowerShoot() {
-        this(Alliance.RED);
-    }
-
-    protected RedFlowerShoot(Alliance alliance) {
-        super(alliance);
-        start = p(8.0298, 34.0685, 90);
-        park = p(8, 34.1, 0);
-        hiveStart = p(8, 34.1, 0);
-        hive = p(58.2061, 8.4554, 90);
-        collectionStart = p(58.2061, 8.4554, 90);
-        collection = p(20.8524, 7.8923, 180);
-        collectionControl1 = p(16.5795, 30.9668, 0);
-        ball1 = p(17, 8, 180);
-        ball2 = p(14, 8, 180);
-        ball3 = p(11, 8, 180);
-        ball4 = p(9, 8, 180);
-        halfHiveStart = p(9, 8, 180);
-        halfHive = p(57.8866, 119.2292, 270);
-        halfHiveControl1 = p(37.6849, 77.6536, 0);
-        halfHiveControl2 = p(0, 118.624, 0);
-        park_2 = p(14.5702, 120.1625, 270);
-    }
+    private final Pose start = poseFactory.of(8.0298, 34.0685, 90);
+    private final Pose park = poseFactory.of(8, 34.1, 0);
+    private final Pose hiveStart = poseFactory.of(8, 34.1, 0);
+    private final Pose hive = poseFactory.of(58.2061, 8.4554, 90);
+    private final Pose collectionStart = poseFactory.of(58.2061, 8.4554, 90);
+    private final Pose collection = poseFactory.of(20.8524, 7.8923, 180);
+    private final Pose collectionControl1 = poseFactory.of(16.5795, 30.9668, 0);
+    private final Pose ball1 = poseFactory.of(17, 8, 180);
+    private final Pose ball2 = poseFactory.of(14, 8, 180);
+    private final Pose ball3 = poseFactory.of(11, 8, 180);
+    private final Pose ball4 = poseFactory.of(9, 8, 180);
+    private final Pose halfHiveStart = poseFactory.of(9, 8, 180);
+    private final Pose halfHive = poseFactory.of(57.8866, 119.2292, 270);
+    private final Pose halfHiveControl1 = poseFactory.of(37.6849, 77.6536, 0);
+    private final Pose halfHiveControl2 = poseFactory.of(0, 118.624, 0);
+    private final Pose park_2 = poseFactory.of(14.5702, 120.1625, 270);
 
     // Autonomous routine
     public Command autoRoutine() {
