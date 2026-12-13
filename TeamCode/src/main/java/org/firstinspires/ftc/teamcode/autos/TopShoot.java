@@ -25,18 +25,22 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 import org.firstinspires.ftc.teamcode.util.PoseSync;
 
-@Autonomous(name = "FlowerShoot", group = "Autonomous")
-public class FlowerShoot extends LinearOpMode {
+@Autonomous(name = "TopShoot", group = "Autonomous")
+public class TopShoot extends LinearOpMode {
 
     private Follower follower;
     private AutoRoutines routines;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(8.0298, 34.0685, 90);
-    private final Pose park = poseFactory.of(8, 34.1, 0);
-    private final Pose hiveStart = poseFactory.of(8, 34.1, 0);
+    private final Pose start = poseFactory.of(59.3419, 133.3633, 90);
+    private final Pose park = poseFactory.of(59.3, 133.4, 270);
+    private final Pose hiveStart = poseFactory.of(59.3, 133.4, 270);
     private final Pose hive = poseFactory.of(58.2061, 8.4554, 90);
+    private final Pose hiveControl1 = poseFactory.of(66.2494, 95.2799, 0);
+    private final Pose hiveControl2 = poseFactory.of(0, 138.353, 0);
+    private final Pose hiveControl3 = poseFactory.of(29.0845, 53.6075, 0);
+    private final Pose hiveControl4 = poseFactory.of(28.1111, 15.0803, 0);
     private final Pose collectionStart = poseFactory.of(58.2061, 8.4554, 90);
     private final Pose collection = poseFactory.of(20.8524, 7.8923, 180);
     private final Pose collectionControl1 = poseFactory.of(16.5795, 30.9668, 0);
@@ -116,7 +120,7 @@ public class FlowerShoot extends LinearOpMode {
     }
 
     public Path hive() {
-        return Paths.line(hiveStart, hive).linear(hiveStart, hive);
+        return Paths.curve(hiveStart, hiveControl1, hiveControl2, hiveControl3, hiveControl4, hive).linear(hiveStart, hive);
     }
 
     public Path collection() {

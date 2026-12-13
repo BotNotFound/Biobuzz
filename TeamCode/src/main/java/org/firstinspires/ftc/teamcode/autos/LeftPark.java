@@ -25,8 +25,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 import org.firstinspires.ftc.teamcode.util.PoseSync;
 
-@Autonomous(name = "FlowerPark", group = "Autonomous")
-public class FlowerPark extends LinearOpMode {
+@Autonomous(name = "LeftPark", group = "Autonomous")
+public class LeftPark extends LinearOpMode {
 
     private Follower follower;
     private AutoRoutines routines;

@@ -6,11 +6,11 @@ import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 /**
- * Starts at FlowerPark's start pose and does nothing. The pose is still saved at the end, so
+ * Starts at TopPark's start pose and does nothing. The pose is still saved at the end, so
  * TeleOp begins from the right place.
  */
-@Autonomous(name = "FlowerNothing", group = "Autonomous")
-public class FlowerNothing extends FlowerPark {
+@Autonomous(name = "TopNothing", group = "Autonomous")
+public class TopNothing extends TopPark {
     @Override
     public Command autoRoutine() {
         return instant(() -> { });
