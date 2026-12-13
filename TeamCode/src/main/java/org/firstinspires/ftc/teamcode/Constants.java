@@ -86,7 +86,7 @@ public class Constants {
         // Intake/transfer power used to hold balls while the gate is closed.
         public static final double HOLD_POWER = 0.1;
         public static final double SHOT_MS = 2000;
-        // Time spent driving with the shooter spinning up before the first shot in HiveShoot.
+        // Time spent driving with the shooter spinning up before the first shot (pass as shootCycle's minDriveMs). Unused since the shoot autos were removed.
         public static final double SPIN_UP_MS = 2000;
         public static final double BALL_WAIT_MS = 1000;
         // If the shooter is not at speed this long into a shot window, open the gate anyway.
