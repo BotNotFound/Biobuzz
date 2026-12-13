@@ -103,6 +103,8 @@ public class Constants {
 
     public static class ControlConstants {
         public static final double TRIGGER_THRESHOLD = 0.5;
+        // TeleOp drivetrain speed as a fraction of full speed (driving and turning).
+        public static final double DRIVE_SPEED = 0.8;
     }
 
     public static class FieldConstants {

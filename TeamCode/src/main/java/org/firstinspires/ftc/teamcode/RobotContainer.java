@@ -144,9 +144,9 @@ public class RobotContainer {
         }
 
         DrivePowers powers = ManualDrive.fieldCentric(
-                -driver.left_stick_y,
-                -driver.left_stick_x,
-                -driver.right_stick_x,
+                -driver.left_stick_y * ControlConstants.DRIVE_SPEED,
+                -driver.left_stick_x * ControlConstants.DRIVE_SPEED,
+                -driver.right_stick_x * ControlConstants.DRIVE_SPEED,
                 follower.pose().heading() - driveHeadingOffset
         );
 
