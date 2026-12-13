@@ -23,6 +23,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
+import org.firstinspires.ftc.teamcode.util.PoseSync;
 
 @Autonomous(name = "FlowerPark", group = "Autonomous")
 public class FlowerPark extends LinearOpMode {
@@ -50,29 +51,40 @@ public class FlowerPark extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         routines = new AutoRoutines(new Intake(hardwareMap), new Transfer(hardwareMap),
                 new Shooter(hardwareMap), new Turret(hardwareMap));
-        follower.setPose(start);
-        follower.update();
-
-        waitForStart();
-        schedule(autoRoutine());
-
-        while (opModeIsActive()) {
-            follower.update();
-            Scheduler.execute();
-
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-
-            telemetry.update();
-        }
-
+        boolean poseSet = PoseSync.apply(follower, start);
+        telemetry.addData("start pose set", poseSet ? "yes" : "NO - Pinpoint did not accept it");
+        telemetry.update();
+        // Saved every loop (not only after it), so TeleOp gets the latest pose however the auto
+        // ends: stopped early, timed out, or interrupted mid-loop.
         OpModeStorage.autonomousEndPose = follower.pose();
+
+        // The finally block is this LinearOpMode's stop handler: it runs however the auto ends
+        // (STOP pressed, timer, or an exception while stopping) and saves the pose for TeleOp.
+        try {
+            waitForStart();
+            // Re-apply at start: the Pinpoint may have dropped or lost it during init.
+            PoseSync.apply(follower, start);
+            schedule(autoRoutine());
+
+            while (opModeIsActive()) {
+                follower.update();
+                OpModeStorage.autonomousEndPose = follower.pose();
+                Scheduler.execute();
+
+                telemetry.addData("x", follower.pose().x());
+                telemetry.addData("y", follower.pose().y());
+                telemetry.addData("heading", follower.pose().heading());
+
+                if (follower.currentPath() != null) {
+                    telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
+                    telemetry.addData("Path number", follower.pathIndex());
+                }
+
+                telemetry.update();
+            }
+        } finally {
+            OpModeStorage.autonomousEndPose = follower.pose();
+        }
     }
 
     public Path parkPath() {

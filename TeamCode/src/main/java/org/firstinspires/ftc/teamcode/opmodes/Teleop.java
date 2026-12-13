@@ -34,6 +34,7 @@ public class Teleop extends OpMode {
         Pose pose = robot.follower().pose();
         Shooter shooter = robot.shooter();
 
+        telemetry.addData("start pose from", robot.startPoseSource());
         telemetry.addData("mode", robot.modeName());
         telemetry.addData("heading (deg)", "%.1f", Math.toDegrees(pose.heading()));
         telemetry.addData("x / y (in)", "%.1f / %.1f", pose.x(), pose.y());
@@ -44,6 +45,7 @@ public class Teleop extends OpMode {
         telemetry.addData("turret target (deg)", "%.1f", robot.turret().getTargetAngle());
         telemetry.addData("shooter running", shooter.isRunning());
         telemetry.addData("shooter wheel rpm", Math.round(shooter.getRpm()));
+        telemetry.addData("distance to hive (in)", "%.1f", robot.distanceToHive());
         telemetry.addData("shooter target rpm", shooter.getTargetRpm());
         telemetry.addData("shooter motor rpm", Math.round(shooter.getMotorRpm()));
         telemetry.addData("shooter at speed", shooter.atSpeed());

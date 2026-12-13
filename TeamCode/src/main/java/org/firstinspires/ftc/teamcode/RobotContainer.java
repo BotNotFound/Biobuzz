@@ -15,9 +15,11 @@ import org.firstinspires.ftc.teamcode.Constants.ControlConstants;
 import org.firstinspires.ftc.teamcode.Constants.FieldConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.subsystems.ShooterRpmTable;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
+import org.firstinspires.ftc.teamcode.util.PoseSync;
 
 public class RobotContainer {
     private enum Mode {
@@ -41,6 +43,7 @@ public class RobotContainer {
     private Mode mode = Mode.NONE;
     private int headingResets = 0;
     private int poseResets = 0;
+    private String startPoseSource = "not set";
     private boolean resetComboHeld = false;
     // Heading (radians) the robot had when START was last pressed. Only the field-centric drive
     // uses it, so the pose heading the turret aims with stays the true field heading.
@@ -70,12 +73,26 @@ public class RobotContainer {
     public void update() {
         updateDrive();
         updateMechanisms();
+        // Shooter speed follows the distance to the aimed hive cell (tunable in FTC Dashboard).
+        shooter.setTargetRpm(ShooterRpmTable.rpmFor(distanceToHive()));
         Scheduler.execute();
+    }
+
+    /** Inches from the robot's center to the hive cell the turret aims at. */
+    public double distanceToHive() {
+        Pose hive = aimingUpper ? FieldConstants.HIVE_UPPER : FieldConstants.HIVE_LOWER;
+        Pose pose = follower.pose();
+        return Math.hypot(hive.x() - pose.x(), hive.y() - pose.y());
     }
 
     public void stop() {
         setMode(Mode.NONE);
         Scheduler.execute();
+    }
+
+    /** Where TeleOp's start pose came from: the last auto, or the default. */
+    public String startPoseSource() {
+        return startPoseSource;
     }
 
     public int poseResets() {
@@ -231,11 +248,9 @@ public class RobotContainer {
 
     public void getAutoPose() {
         Pose autoPose = OpModeStorage.autonomousEndPose;
-        if (autoPose == null) {
-            autoPose = FieldConstants.DEFAULT_START;
+        if (!PoseSync.apply(follower, autoPose)) {
+            startPoseSource += " - NOT ACCEPTED by Pinpoint";
         }
-        follower.setPose(autoPose);
-        follower.update();
     }
 
     public void setAutoPose() {

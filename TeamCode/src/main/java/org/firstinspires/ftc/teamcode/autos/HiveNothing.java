@@ -9,8 +9,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
  * Starts at HivePark's start pose and does nothing. The pose is still saved at the end, so
  * TeleOp begins from the right place.
  */
-@Autonomous(name = "Nothing", group = "Autonomous")
-public class Nothing extends HivePark {
+@Autonomous(name = "HiveNothing", group = "Autonomous")
+public class HiveNothing extends HivePark {
     @Override
     public Command autoRoutine() {
         return instant(() -> { });
