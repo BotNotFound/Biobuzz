@@ -1,12 +1,15 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-// B: toggle shooter on/off.
+// B: toggle shooter on/off (velocity control).
+// X: toggle open-loop full power (read Actual RPM x1.5 = motor rpm -> LOADED_MAX_RPM).
 // DPAD UP/DOWN: target RPM +/- 100.   DPAD RIGHT/LEFT: target RPM +/- 25.
 @TeleOp(name = "ShooterToggle", group = "util")
 public class ShooterToggleOpMode extends OpMode {
@@ -15,6 +18,7 @@ public class ShooterToggleOpMode extends OpMode {
 
     private Shooter shooter;
     private boolean lastB = false;
+    private boolean lastX = false;
     private boolean lastUp = false;
     private boolean lastDown = false;
     private boolean lastRight = false;
@@ -34,6 +38,13 @@ public class ShooterToggleOpMode extends OpMode {
         }
         lastB = b;
 
+        // X: toggle open-loop full power, to read the flywheel's real top speed.
+        boolean x = gamepad1.x;
+        if (x && !lastX) {
+            (shooter.isFullPower() ? shooter.stop() : shooter.runFullPower()).schedule();
+        }
+        lastX = x;
+
         if (gamepad1.dpad_up && !lastUp) shooter.setTargetRpm(shooter.getTargetRpm() + COARSE_STEP_RPM);
         if (gamepad1.dpad_down && !lastDown) shooter.setTargetRpm(shooter.getTargetRpm() - COARSE_STEP_RPM);
         if (gamepad1.dpad_right && !lastRight) shooter.setTargetRpm(shooter.getTargetRpm() + FINE_STEP_RPM);
@@ -46,10 +57,20 @@ public class ShooterToggleOpMode extends OpMode {
         Scheduler.execute();
 
         telemetry.addData("Running", shooter.isRunning());
+        telemetry.addData("Full power", shooter.isFullPower());
+        // Keep Target and Actual as plain numbers so Dashboard can graph them together.
         telemetry.addData("Target RPM", shooter.getTargetRpm());
         telemetry.addData("Actual RPM", shooter.getRpm());
+        telemetry.addData("Error RPM", shooter.getTargetRpm() - shooter.getRpm());
         telemetry.addData("At speed", shooter.atSpeed());
         telemetry.update();
+
+        // Numeric values sent as a packet so Dashboard can graph them.
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("Target RPM", shooter.getTargetRpm());
+        packet.put("Actual RPM", shooter.getRpm());
+        packet.put("Error RPM", shooter.getTargetRpm() - shooter.getRpm());
+        FtcDashboard.getInstance().sendTelemetryPacket(packet);
     }
 
     @Override

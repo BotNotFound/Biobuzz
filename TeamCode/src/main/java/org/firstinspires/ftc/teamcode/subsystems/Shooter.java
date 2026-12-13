@@ -13,6 +13,7 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 public class Shooter {
     private final DcMotorEx motor;
     private boolean running = false;
+    private boolean fullPower = false;
     private double targetRpm = ShooterConstants.TARGET_RPM;
 
     public Shooter(HardwareMap hardwareMap) {
@@ -36,6 +37,31 @@ public class Shooter {
                 running = false;
             })
             .requiring(motor);
+    }
+
+    /**
+     * Open-loop 100% duty with no velocity control, for measuring the flywheel's real loaded
+     * top speed (the value LOADED_MAX_RPM should hold). Restores velocity control when it ends.
+     */
+    public Command runFullPower() {
+        return Command.build()
+            .setExecute(() -> {
+                running = true;
+                fullPower = true;
+                motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                motor.setPower(1.0);
+            })
+            .setEnd(endCondition -> {
+                motor.setPower(0);
+                motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                running = false;
+                fullPower = false;
+            })
+            .requiring(motor);
+    }
+
+    public boolean isFullPower() {
+        return fullPower;
     }
 
     public Command stop() {
