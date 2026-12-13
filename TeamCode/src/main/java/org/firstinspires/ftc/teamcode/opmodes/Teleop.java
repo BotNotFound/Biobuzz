@@ -7,12 +7,13 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.RobotContainer;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.util.Alliance;
 
 public abstract class Teleop extends OpMode {
 
-    private final RobotContainer.Alliance alliance;
+    private final Alliance alliance;
 
-    protected Teleop(RobotContainer.Alliance alliance) {
+    protected Teleop(Alliance alliance) {
         this.alliance = alliance;
     }
 

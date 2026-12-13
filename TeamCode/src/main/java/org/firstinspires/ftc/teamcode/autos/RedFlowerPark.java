@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.autos;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
-import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -14,7 +13,6 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.commands.AutoRoutines;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -22,37 +20,28 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.util.FieldGeometry;
+import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
 @Autonomous(name = "RedFlowerPark", group = "Autonomous")
-public class RedFlowerPark extends LinearOpMode {
+public class RedFlowerPark extends AllianceAuto {
 
     private Follower follower;
     private AutoRoutines routines;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
-
-    private final boolean blue;
     private final Pose start;
     private final Pose parkPath;
     private final Pose parkPathControl1;
 
     public RedFlowerPark() {
-        this(false);
+        this(Alliance.RED);
     }
 
-    /** Use blue = true for the Blue alliance: every pose is mirrored across the field. */
-    protected RedFlowerPark(boolean blue) {
-        this.blue = blue;
+    protected RedFlowerPark(Alliance alliance) {
+        super(alliance);
         start = p(8.2754, 33.6768, 90);
         parkPath = p(12.4309, 91.5193, 0);
         parkPathControl1 = p(37.7311, 30.1834, 0);
-    }
-
-    private Pose p(double x, double y, double headingDegrees) {
-        Pose pose = poseFactory.of(x, y, headingDegrees);
-        return blue ? FieldGeometry.mirror(pose) : pose;
     }
 
     // Autonomous routine

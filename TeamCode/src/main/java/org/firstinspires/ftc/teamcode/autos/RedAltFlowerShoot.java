@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.autos;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
-import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -14,7 +13,6 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.commands.AutoRoutines;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -22,18 +20,15 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.util.FieldGeometry;
+import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
 @Autonomous(name = "RedAltFlowerShoot", group = "Autonomous")
-public class RedAltFlowerShoot extends LinearOpMode {
+public class RedAltFlowerShoot extends AllianceAuto {
 
     private Follower follower;
     private AutoRoutines routines;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
-
-    private final boolean blue;
     private final Pose start;
     private final Pose park;
     private final Pose hiveStart;
@@ -56,12 +51,11 @@ public class RedAltFlowerShoot extends LinearOpMode {
     private final Pose park_2;
 
     public RedAltFlowerShoot() {
-        this(false);
+        this(Alliance.RED);
     }
 
-    /** Use blue = true for the Blue alliance: every pose is mirrored across the field. */
-    protected RedAltFlowerShoot(boolean blue) {
-        this.blue = blue;
+    protected RedAltFlowerShoot(Alliance alliance) {
+        super(alliance);
         start = p(59.3419, 133.3633, 90);
         park = p(59.3, 133.4, 270);
         hiveStart = p(59.3, 133.4, 270);
@@ -82,11 +76,6 @@ public class RedAltFlowerShoot extends LinearOpMode {
         halfHiveControl1 = p(37.6849, 77.6536, 0);
         halfHiveControl2 = p(0, 118.624, 0);
         park_2 = p(14.5702, 120.1625, 270);
-    }
-
-    private Pose p(double x, double y, double headingDegrees) {
-        Pose pose = poseFactory.of(x, y, headingDegrees);
-        return blue ? FieldGeometry.mirror(pose) : pose;
     }
 
     // Autonomous routine

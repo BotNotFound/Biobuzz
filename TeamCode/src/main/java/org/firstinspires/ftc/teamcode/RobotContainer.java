@@ -17,11 +17,10 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
 public class RobotContainer {
-    public enum Alliance { BLUE, RED }
-
     private enum Mode {
         NONE,
         INTAKE,
@@ -37,8 +36,8 @@ public class RobotContainer {
     private final Transfer transfer;
     private final Shooter shooter;
     private final Turret turret;
-    private final Command ownHiveAim;
-    private final Command otherHiveAim;
+    private final Command redHiveAim;
+    private final Command blueHiveAim;
     private final Alliance alliance;
 
     private Mode mode = Mode.NONE;
@@ -49,8 +48,10 @@ public class RobotContainer {
     // uses it, so the pose heading the turret aims with stays the true field heading.
     private double driveHeadingOffset = 0;
     private Command activeCommand = null;
-    private boolean turretHoldingZero = false;
-    private boolean aimingOtherHive = false;
+    private boolean turretHoldingZero = true;
+    // The hive auto aim tracks: starts as the own alliance's, Y switches to the other.
+    private Alliance aimTarget;
+    private Command runningAim = null;
 
     public RobotContainer(HardwareMap hardwareMap, Gamepad driver, Gamepad operator,
                           Alliance alliance) {
@@ -64,12 +65,11 @@ public class RobotContainer {
         transfer = new Transfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
-        Pose blue = FieldConstants.BLUE_HIVE;
-        Pose red = FieldConstants.RED_HIVE;
-        ownHiveAim = turret.aimAt(follower::pose, alliance == Alliance.BLUE ? blue : red);
-        otherHiveAim = turret.aimAt(follower::pose, alliance == Alliance.BLUE ? red : blue);
-        // By default, hold 0 degrees; Y toggles between holding 0 and tracking the hive (operating normally).
-        turret.turnTo(0).schedule();
+        redHiveAim = turret.aimAt(follower::pose, FieldConstants.RED_HIVE);
+        blueHiveAim = turret.aimAt(follower::pose, FieldConstants.BLUE_HIVE);
+        aimTarget = alliance;
+        // By default, hold 0 degrees; X toggles between holding 0 and tracking the hive.
+        applyTurretMode();
     }
 
     public void update() {
@@ -96,12 +96,11 @@ public class RobotContainer {
     }
 
     public boolean isAimingOtherHive() {
-        return aimingOtherHive;
+        return aimTarget != alliance;
     }
 
     public String aimedHiveName() {
-        boolean blue = (alliance == Alliance.BLUE) != aimingOtherHive;
-        return blue ? "BLUE" : "RED";
+        return aimTarget.name();
     }
 
     public Follower follower() {
@@ -148,8 +147,7 @@ public class RobotContainer {
     private void updatePoseReset() {
         boolean combo = driver.dpad_up && operator.dpad_up;
         if (combo && !resetComboHeld) {
-            Pose target = alliance == Alliance.BLUE
-                    ? FieldConstants.BLUE_RESET_POSE : FieldConstants.RED_RESET_POSE;
+            Pose target = alliance.pick(FieldConstants.RED_RESET_POSE, FieldConstants.BLUE_RESET_POSE);
             // Keep the field-centric drive feeling the same: the pose heading jumps, so shift the
             // drive offset by the same amount.
             driveHeadingOffset += target.heading() - follower.pose().heading();
@@ -169,22 +167,12 @@ public class RobotContainer {
     private void updateMechanisms() {
         if (operator.xWasPressed()) {
             turretHoldingZero = !turretHoldingZero;
-            if (turretHoldingZero) {
-                activeAim().cancel();
-                turret.turnTo(0).schedule();
-            } else {
-                activeAim().schedule();
-            }
+            applyTurretMode();
         }
 
         if (operator.yWasPressed()) {
-            if (!turretHoldingZero) {
-                activeAim().cancel();
-            }
-            aimingOtherHive = !aimingOtherHive;
-            if (!turretHoldingZero) {
-                activeAim().schedule();
-            }
+            aimTarget = aimTarget.other();
+            applyTurretMode();
         }
 
         if (operator.aWasPressed()) {
@@ -205,8 +193,18 @@ public class RobotContainer {
         setMode(desired);
     }
 
-    private Command activeAim() {
-        return aimingOtherHive ? otherHiveAim : ownHiveAim;
+    // Puts the turret in the state the flags describe: holding 0, or tracking aimTarget's hive.
+    private void applyTurretMode() {
+        if (runningAim != null) {
+            runningAim.cancel();
+            runningAim = null;
+        }
+        if (turretHoldingZero) {
+            turret.turnTo(0).schedule();
+        } else {
+            runningAim = aimTarget.pick(redHiveAim, blueHiveAim);
+            runningAim.schedule();
+        }
     }
 
     private void setMode(Mode desired) {
@@ -243,8 +241,8 @@ public class RobotContainer {
     public void getAutoPose() {
         Pose autoPose = OpModeStorage.autonomousEndPose;
         if (autoPose == null) {
-            autoPose = alliance == Alliance.BLUE
-                    ? FieldConstants.BLUE_DEFAULT_START : FieldConstants.RED_DEFAULT_START;
+            autoPose = alliance.pick(FieldConstants.RED_DEFAULT_START,
+                    FieldConstants.BLUE_DEFAULT_START);
         }
         follower.setPose(autoPose);
         follower.update();

@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -108,30 +109,30 @@ public class Constants {
         // bottom left facing straight up the field (90 degrees), Blue in the top right facing
         // straight down (270 degrees, the point mirror of Red). The turret aim is computed from
         // this pose, so it needs no separate angle.
-        public static final com.pedropathing.math.Pose RED_RESET_POSE =
-            new com.pedropathing.math.Pose(2, 2, Math.toRadians(90));
-        public static final com.pedropathing.math.Pose BLUE_RESET_POSE =
-            new com.pedropathing.math.Pose(140, 140, Math.toRadians(270));
+        public static final Pose RED_RESET_POSE =
+            new Pose(2, 2, Math.toRadians(90));
+        public static final Pose BLUE_RESET_POSE =
+            new Pose(140, 140, Math.toRadians(270));
 
         // TeleOp start poses when no autonomous has run: Red in the bottom left corner, Blue in
         // the top right corner.
-        public static final com.pedropathing.math.Pose RED_DEFAULT_START =
-            new com.pedropathing.math.Pose(0, 0, 0);
-        public static final com.pedropathing.math.Pose BLUE_DEFAULT_START =
-            new com.pedropathing.math.Pose(FIELD_SIZE, FIELD_SIZE, 0);
-        public static final com.pedropathing.math.Pose RED_HIVE_LOWER =
-            new com.pedropathing.math.Pose(57.55, 50, 0);
-        public static final com.pedropathing.math.Pose RED_HIVE_UPPER =
-            new com.pedropathing.math.Pose(57.55, FIELD_SIZE - 50, 0);
-        public static final com.pedropathing.math.Pose BLUE_HIVE_LOWER =
-            new com.pedropathing.math.Pose(FIELD_SIZE - 57.55, 50, 0);
-        public static final com.pedropathing.math.Pose BLUE_HIVE_UPPER =
-            new com.pedropathing.math.Pose(FIELD_SIZE - 57.55, FIELD_SIZE - 50, 0);
+        public static final Pose RED_DEFAULT_START =
+            new Pose(0, 0, 0);
+        public static final Pose BLUE_DEFAULT_START =
+            new Pose(FIELD_SIZE, FIELD_SIZE, 0);
+        public static final Pose RED_HIVE_LOWER =
+            new Pose(57.55, 50, 0);
+        public static final Pose RED_HIVE_UPPER =
+            new Pose(57.55, FIELD_SIZE - 50, 0);
+        public static final Pose BLUE_HIVE_LOWER =
+            new Pose(FIELD_SIZE - 57.55, 50, 0);
+        public static final Pose BLUE_HIVE_UPPER =
+            new Pose(FIELD_SIZE - 57.55, FIELD_SIZE - 50, 0);
 
         // The cell the turret aims at. At match start the Red hive's lower cell and the Blue
         // hive's upper cell are tilted up, so those are the defaults.
-        public static final com.pedropathing.math.Pose RED_HIVE = RED_HIVE_LOWER;
-        public static final com.pedropathing.math.Pose BLUE_HIVE = BLUE_HIVE_UPPER;
+        public static final Pose RED_HIVE = RED_HIVE_LOWER;
+        public static final Pose BLUE_HIVE = BLUE_HIVE_UPPER;
     }
 
     // TODO: DriveConstants
