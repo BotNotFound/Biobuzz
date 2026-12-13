@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 // B: toggle shooter on/off.
 // DPAD UP/DOWN: target RPM +/- 100.   DPAD RIGHT/LEFT: target RPM +/- 25.
-@TeleOp(name = "Toggle", group = "util")
+@TeleOp(name = "ShooterToggle", group = "util")
 public class ShooterToggleOpMode extends OpMode {
     private static final double COARSE_STEP_RPM = 100;
     private static final double FINE_STEP_RPM = 25;
