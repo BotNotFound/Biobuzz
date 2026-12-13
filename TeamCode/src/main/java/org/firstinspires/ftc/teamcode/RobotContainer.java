@@ -20,6 +20,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
 public class RobotContainer {
+    public enum Alliance { BLUE, RED }
+
     private enum Mode {
         NONE,
         INTAKE,
@@ -35,14 +37,19 @@ public class RobotContainer {
     private final Transfer transfer;
     private final Shooter shooter;
     private final Turret turret;
-    private final Command turretAimCommand;
+    private final Command ownHiveAim;
+    private final Command otherHiveAim;
+    private final Alliance alliance;
 
     private Mode mode = Mode.NONE;
     private int headingResets = 0;
     private Command activeCommand = null;
     private boolean turretHoldingZero = true;
+    private boolean aimingOtherHive = false;
 
-    public RobotContainer(HardwareMap hardwareMap, Gamepad driver, Gamepad operator) {
+    public RobotContainer(HardwareMap hardwareMap, Gamepad driver, Gamepad operator,
+                          Alliance alliance) {
+        this.alliance = alliance;
         this.driver = driver;
         this.operator = operator;
 
@@ -52,8 +59,11 @@ public class RobotContainer {
         transfer = new Transfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
-        turretAimCommand = turret.aimAt(follower::pose, FieldConstants.HIVE_TARGET);
-        // By default, hold 0 degrees; X toggles between holding 0 and tracking the hive (operating normally).
+        Pose blue = FieldConstants.BLUE_HIVE;
+        Pose red = FieldConstants.RED_HIVE;
+        ownHiveAim = turret.aimAt(follower::pose, alliance == Alliance.BLUE ? blue : red);
+        otherHiveAim = turret.aimAt(follower::pose, alliance == Alliance.BLUE ? red : blue);
+        // By default, hold 0 degrees; Y toggles between holding 0 and tracking the hive (operating normally).
         turret.turnTo(0).schedule();
     }
 
@@ -74,6 +84,15 @@ public class RobotContainer {
 
     public boolean isTurretHoldingZero() {
         return turretHoldingZero;
+    }
+
+    public boolean isAimingOtherHive() {
+        return aimingOtherHive;
+    }
+
+    public String aimedHiveName() {
+        boolean blue = (alliance == Alliance.BLUE) != aimingOtherHive;
+        return blue ? "BLUE" : "RED";
     }
 
     public Follower follower() {
@@ -116,16 +135,27 @@ public class RobotContainer {
     //   RT: Shoot
     //   LT: Intake                 LB: Outtake
     //   A: Flip turret 180 degrees
-    //   X: Toggle turret hold 0 / normal operation
+    //   X: Switch turret aim between own alliance hive and the other hive
+    //   Y: Toggle turret hold 0 / auto aim
     // If several are held, the first one listed above wins.
     private void updateMechanisms() {
-        if (operator.xWasPressed()) {
+        if (operator.yWasPressed()) {
             turretHoldingZero = !turretHoldingZero;
             if (turretHoldingZero) {
-                turretAimCommand.cancel();
+                activeAim().cancel();
                 turret.turnTo(0).schedule();
             } else {
-                turretAimCommand.schedule();
+                activeAim().schedule();
+            }
+        }
+
+        if (operator.xWasPressed()) {
+            if (!turretHoldingZero) {
+                activeAim().cancel();
+            }
+            aimingOtherHive = !aimingOtherHive;
+            if (!turretHoldingZero) {
+                activeAim().schedule();
             }
         }
 
@@ -145,6 +175,10 @@ public class RobotContainer {
         }
 
         setMode(desired);
+    }
+
+    private Command activeAim() {
+        return aimingOtherHive ? otherHiveAim : ownHiveAim;
     }
 
     private void setMode(Mode desired) {

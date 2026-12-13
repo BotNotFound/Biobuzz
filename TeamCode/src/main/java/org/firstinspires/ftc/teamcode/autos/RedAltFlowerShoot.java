@@ -22,32 +22,72 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.util.FieldGeometry;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
-@Autonomous(name = "FlowerShoot", group = "Autonomous")
-public class FlowerShoot extends LinearOpMode {
+@Autonomous(name = "AltFlowerShoot", group = "Autonomous")
+public class AltFlowerShoot extends LinearOpMode {
 
     private Follower follower;
     private AutoRoutines routines;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(8.0298, 34.0685, 90);
-    private final Pose park = poseFactory.of(8, 34.1, 0);
-    private final Pose hiveStart = poseFactory.of(8, 34.1, 0);
-    private final Pose hive = poseFactory.of(58.2061, 8.4554, 90);
-    private final Pose collectionStart = poseFactory.of(58.2061, 8.4554, 90);
-    private final Pose collection = poseFactory.of(20.8524, 7.8923, 180);
-    private final Pose collectionControl1 = poseFactory.of(16.5795, 30.9668, 0);
-    private final Pose ball1 = poseFactory.of(17, 8, 180);
-    private final Pose ball2 = poseFactory.of(14, 8, 180);
-    private final Pose ball3 = poseFactory.of(11, 8, 180);
-    private final Pose ball4 = poseFactory.of(9, 8, 180);
-    private final Pose halfHiveStart = poseFactory.of(9, 8, 180);
-    private final Pose halfHive = poseFactory.of(57.8866, 119.2292, 270);
-    private final Pose halfHiveControl1 = poseFactory.of(37.6849, 77.6536, 0);
-    private final Pose halfHiveControl2 = poseFactory.of(0, 118.624, 0);
-    private final Pose park_2 = poseFactory.of(14.5702, 120.1625, 270);
+    private final boolean blue;
+    private final Pose start;
+    private final Pose park;
+    private final Pose hiveStart;
+    private final Pose hive;
+    private final Pose hiveControl1;
+    private final Pose hiveControl2;
+    private final Pose hiveControl3;
+    private final Pose hiveControl4;
+    private final Pose collectionStart;
+    private final Pose collection;
+    private final Pose collectionControl1;
+    private final Pose ball1;
+    private final Pose ball2;
+    private final Pose ball3;
+    private final Pose ball4;
+    private final Pose halfHiveStart;
+    private final Pose halfHive;
+    private final Pose halfHiveControl1;
+    private final Pose halfHiveControl2;
+    private final Pose park_2;
+
+    public AltFlowerShoot() {
+        this(false);
+    }
+
+    /** Use blue = true for the Blue alliance: every pose is mirrored across the field. */
+    protected AltFlowerShoot(boolean blue) {
+        this.blue = blue;
+        start = p(59.3419, 133.3633, 90);
+        park = p(59.3, 133.4, 270);
+        hiveStart = p(59.3, 133.4, 270);
+        hive = p(58.2061, 8.4554, 90);
+        hiveControl1 = p(66.2494, 95.2799, 0);
+        hiveControl2 = p(0, 138.353, 0);
+        hiveControl3 = p(29.0845, 53.6075, 0);
+        hiveControl4 = p(28.1111, 15.0803, 0);
+        collectionStart = p(58.2061, 8.4554, 90);
+        collection = p(20.8524, 7.8923, 180);
+        collectionControl1 = p(16.5795, 30.9668, 0);
+        ball1 = p(17, 8, 180);
+        ball2 = p(14, 8, 180);
+        ball3 = p(11, 8, 180);
+        ball4 = p(9, 8, 180);
+        halfHiveStart = p(9, 8, 180);
+        halfHive = p(57.8866, 119.2292, 270);
+        halfHiveControl1 = p(37.6849, 77.6536, 0);
+        halfHiveControl2 = p(0, 118.624, 0);
+        park_2 = p(14.5702, 120.1625, 270);
+    }
+
+    private Pose p(double x, double y, double headingDegrees) {
+        Pose pose = poseFactory.of(x, y, headingDegrees);
+        return blue ? FieldGeometry.mirror(pose) : pose;
+    }
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -104,7 +144,7 @@ public class FlowerShoot extends LinearOpMode {
     }
 
     public Path hive() {
-        return Paths.line(hiveStart, hive).linear(hiveStart, hive);
+        return Paths.curve(hiveStart, hiveControl1, hiveControl2, hiveControl3, hiveControl4, hive).linear(hiveStart, hive);
     }
 
     public Path collection() {
