@@ -43,6 +43,8 @@ public class RobotContainer {
 
     private Mode mode = Mode.NONE;
     private int headingResets = 0;
+    private int poseResets = 0;
+    private boolean resetComboHeld = false;
     // Heading (radians) the robot had when START was last pressed. Only the field-centric drive
     // uses it, so the pose heading the turret aims with stays the true field heading.
     private double driveHeadingOffset = 0;
@@ -81,6 +83,10 @@ public class RobotContainer {
         Scheduler.execute();
     }
 
+    public int poseResets() {
+        return poseResets;
+    }
+
     public int headingResets() {
         return headingResets;
     }
@@ -117,7 +123,10 @@ public class RobotContainer {
     // Controller 1: left stick = motion, right stick = rotation, both field centric.
     //   START: re-zero the drive direction. Face the robot straight away from the driver, then press
     //   it. This does not change the robot pose, so the turret aim is unaffected.
+    //   D-pad up on BOTH controllers: reset the pose to the alliance corner (see updatePoseReset)
     private void updateDrive() {
+        updatePoseReset();
+
         if (driver.startWasPressed()) {
             driveHeadingOffset = follower.pose().heading();
             headingResets++;
@@ -132,6 +141,22 @@ public class RobotContainer {
 
         follower.manual(powers);
         follower.update();
+    }
+
+    // Both controllers must hold D-pad up; the reset happens once when the second one is pressed.
+    // The robot must be in its alliance corner with the intake facing the hives.
+    private void updatePoseReset() {
+        boolean combo = driver.dpad_up && operator.dpad_up;
+        if (combo && !resetComboHeld) {
+            Pose target = alliance == Alliance.BLUE
+                    ? FieldConstants.BLUE_RESET_POSE : FieldConstants.RED_RESET_POSE;
+            // Keep the field-centric drive feeling the same: the pose heading jumps, so shift the
+            // drive offset by the same amount.
+            driveHeadingOffset += target.heading() - follower.pose().heading();
+            follower.setPose(target);
+            poseResets++;
+        }
+        resetComboHeld = combo;
     }
 
     // Controller 2:

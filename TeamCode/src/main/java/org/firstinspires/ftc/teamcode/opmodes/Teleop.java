@@ -42,6 +42,7 @@ public abstract class Teleop extends OpMode {
         telemetry.addData("heading (deg)", "%.1f", Math.toDegrees(pose.heading()));
         telemetry.addData("x / y (in)", "%.1f / %.1f", pose.x(), pose.y());
         telemetry.addData("heading resets (START)", robot.headingResets());
+        telemetry.addData("pose resets (both D-pad up)", robot.poseResets());
         telemetry.addData("turret mode", robot.isTurretHoldingZero() ? "HOLD 0" : "AUTO AIM");
         telemetry.addData("turret aims at hive", robot.aimedHiveName()
             + (robot.isAimingOtherHive() ? " (other alliance)" : " (own)"));

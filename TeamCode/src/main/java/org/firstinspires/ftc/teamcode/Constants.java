@@ -104,6 +104,15 @@ public class Constants {
         // mirroring across the field centerlines (x -> 142 - x, y -> 142 - y).
         public static final double FIELD_SIZE = 142;
 
+        // Pose the robot is reset to when both drivers press D-pad up in the corner: Red in the
+        // bottom left facing straight up the field (90 degrees), Blue in the top right facing
+        // straight down (270 degrees, the point mirror of Red). The turret aim is computed from
+        // this pose, so it needs no separate angle.
+        public static final com.pedropathing.math.Pose RED_RESET_POSE =
+            new com.pedropathing.math.Pose(2, 2, Math.toRadians(90));
+        public static final com.pedropathing.math.Pose BLUE_RESET_POSE =
+            new com.pedropathing.math.Pose(140, 140, Math.toRadians(270));
+
         // TeleOp start poses when no autonomous has run: Red in the bottom left corner, Blue in
         // the top right corner.
         public static final com.pedropathing.math.Pose RED_DEFAULT_START =
