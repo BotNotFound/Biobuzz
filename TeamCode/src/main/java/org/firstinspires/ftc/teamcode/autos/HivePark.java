@@ -37,6 +37,11 @@ public class HivePark extends LinearOpMode {
     private final Pose parkPath = poseFactory.of(13.2143, 94.457, 90);
     private final Pose parkPathControl1 = poseFactory.of(13.8377, 36.2547, 0);
 
+    /** Where the robot starts. Subclasses (the Nothing autos) can change it. */
+    protected Pose startPose() {
+        return start;
+    }
+
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
@@ -51,7 +56,7 @@ public class HivePark extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         routines = new AutoRoutines(new Intake(hardwareMap), new Transfer(hardwareMap),
                 new Shooter(hardwareMap), new Turret(hardwareMap));
-        boolean poseSet = PoseSync.apply(follower, start);
+        boolean poseSet = PoseSync.apply(follower, startPose());
         telemetry.addData("start pose set", poseSet ? "yes" : "NO - Pinpoint did not accept it");
         telemetry.update();
         // Saved every loop (not only after it), so TeleOp gets the latest pose however the auto
@@ -63,7 +68,7 @@ public class HivePark extends LinearOpMode {
         try {
             waitForStart();
             // Re-apply at start: the Pinpoint may have dropped or lost it during init.
-            PoseSync.apply(follower, start);
+            PoseSync.apply(follower, startPose());
             schedule(autoRoutine());
 
             while (opModeIsActive()) {
