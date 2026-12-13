@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.Constants.ControlConstants;
 import org.firstinspires.ftc.teamcode.Constants.FieldConstants;
+import org.firstinspires.ftc.teamcode.Constants.IntakeConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterRpmTable;
@@ -237,7 +238,9 @@ public class RobotContainer {
                 activeCommand = parallel(intake.reverse(), transfer.reverse());
                 break;
             case SHOOT:
-                activeCommand = parallel(intake.run(), transfer.runWhenGateOpen(), shooter.run(),
+                // Intake at normal power until the gate opens, then at shooting power.
+                activeCommand = parallel(intake.run(this::shootingIntakePower),
+                        transfer.runWhenGateOpen(), shooter.run(),
                         transfer.gate(shooter::atSpeed));
                 break;
             default:
@@ -247,6 +250,10 @@ public class RobotContainer {
         if (activeCommand != null) {
             activeCommand.schedule();
         }
+    }
+
+    private double shootingIntakePower() {
+        return transfer.isGateOpen() ? IntakeConstants.SHOOT_POWER : IntakeConstants.RUN_POWER;
     }
 
     public void getAutoPose() {

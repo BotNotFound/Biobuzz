@@ -9,7 +9,10 @@ public class Constants {
     public static class IntakeConstants {
         public static final String MOTOR_NAME = "intake";
         public static final DcMotorSimple.Direction DIRECTION = DcMotorSimple.Direction.REVERSE;
-        public static final double RUN_POWER = 1.0;
+        // 10% below full power.
+        public static final double RUN_POWER = 0.9;
+        // While shooting with the gate open: 25% below full power.
+        public static final double SHOOT_POWER = 0.75;
         public static final double REVERSE_POWER = -0.5;
     }
 
@@ -53,7 +56,10 @@ public class Constants {
 
     public static class TransferConstants {
         public static final String MOTOR_NAME = "transfer";
-        public static final double RUN_POWER = 1.0;
+        // 10% below full power.
+        public static final double RUN_POWER = 0.9;
+        // While shooting with the gate open: 25% below full power.
+        public static final double SHOOT_POWER = 0.75;
         public static final double REVERSE_POWER = -0.5;
 
         public static final String GATE_SERVO_NAME = "gate";

@@ -47,9 +47,9 @@ public class Transfer {
         return run(TransferConstants.RUN_POWER);
     }
 
-    /** Waits until the gate has opened, then runs the transfer. */
+    /** Waits until the gate has opened, then runs the transfer at shooting power. */
     public Command runWhenGateOpen() {
-        return sequential(waitUntil(this::isGateOpen), run());
+        return sequential(waitUntil(this::isGateOpen), run(TransferConstants.SHOOT_POWER));
     }
 
     public Command run(double power) {

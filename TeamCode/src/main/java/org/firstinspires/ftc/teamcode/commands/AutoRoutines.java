@@ -10,6 +10,7 @@ import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Constants.AutoConstants;
+import org.firstinspires.ftc.teamcode.Constants.IntakeConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
@@ -66,7 +67,9 @@ public class AutoRoutines {
         return sequential(
                 instant(shotTimer::reset),
                 deadline(waitMs(AutoConstants.SHOT_MS),
-                        parallel(intake.run(), transfer.runWhenGateOpen(),
+                        parallel(intake.run(() -> transfer.isGateOpen()
+                                        ? IntakeConstants.SHOOT_POWER : IntakeConstants.RUN_POWER),
+                                transfer.runWhenGateOpen(),
                                 transfer.gate(() -> shooter.atSpeed()
                                         || shotTimer.milliseconds() > AutoConstants.GATE_TIMEOUT_MS))));
     }
