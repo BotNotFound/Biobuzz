@@ -76,6 +76,8 @@ public class RobotContainer {
         // Shooter speed follows the distance to the aimed hive cell (tunable in FTC Dashboard).
         shooter.setTargetRpm(ShooterRpmTable.rpmFor(distanceToHive()));
         Scheduler.execute();
+        // Keep the pose saved, so a restarted TeleOp continues from here, not the auto's end.
+        OpModeStorage.remember(follower.pose());
     }
 
     /** Inches from the robot's center to the hive cell the turret aims at. */
@@ -88,6 +90,7 @@ public class RobotContainer {
     public void stop() {
         setMode(Mode.NONE);
         Scheduler.execute();
+        OpModeStorage.persist(follower.pose());
     }
 
     /** Where TeleOp's start pose came from: the last auto, or the default. */
@@ -252,7 +255,7 @@ public class RobotContainer {
             autoPose = FieldConstants.DEFAULT_START;
             startPoseSource = "DEFAULT (" + OpModeStorage.lastLoadSource() + ")";
         } else {
-            startPoseSource = String.format("AUTO from %s (%.1f, %.1f, %.0f deg)",
+            startPoseSource = String.format("SAVED from %s (%.1f, %.1f, %.0f deg)",
                     OpModeStorage.lastLoadSource(), autoPose.x(), autoPose.y(),
                     Math.toDegrees(autoPose.heading()));
         }

@@ -9,10 +9,10 @@ import java.io.File;
 import java.util.Locale;
 
 /**
- * Hands the robot's pose from an autonomous to TeleOp.
+ * Hands the robot's pose from an autonomous to TeleOp, and from one TeleOp run to the next.
  *
- * The pose is kept in memory (updated every auto loop) and also written to a file on the robot
- * when the auto stops, so it survives a Robot Controller app restart between auto and TeleOp,
+ * The pose is kept in memory (updated every loop) and also written to a file on the robot
+ * when the OpMode stops, so it survives a Robot Controller app restart between auto and TeleOp,
  * which wipes static memory. A saved pose older than MAX_AGE_MS is ignored, so an old match's
  * pose is never reused.
  */
@@ -47,14 +47,14 @@ public final class OpModeStorage {
     /** The last auto's pose if it is recent enough, from memory or else the file; null if none. */
     public static Pose load() {
         long now = System.currentTimeMillis();
-        if (pose != null && now - savedAtMs <= MAX_AGE_MS) {
+        if (pose != null && isRecent(now, savedAtMs)) {
             lastLoadSource = "memory";
             return pose;
         }
         try {
             String[] parts = ReadWriteFile.readFile(FILE).trim().split(",");
             long fileSavedAt = Long.parseLong(parts[3]);
-            if (now - fileSavedAt <= MAX_AGE_MS) {
+            if (isRecent(now, fileSavedAt)) {
                 lastLoadSource = "file";
                 return new Pose(Double.parseDouble(parts[0]), Double.parseDouble(parts[1]),
                     Double.parseDouble(parts[2]));
@@ -64,6 +64,12 @@ public final class OpModeStorage {
             lastLoadSource = pose != null ? "memory too old, no file" : "no saved pose";
         }
         return null;
+    }
+
+    // A timestamp in the future means the clock jumped (e.g. hub power cycle): not trusted.
+    private static boolean isRecent(long now, long savedAt) {
+        long age = now - savedAt;
+        return age >= 0 && age <= MAX_AGE_MS;
     }
 
     /** Where the last load() found its pose, or why it found none. */
