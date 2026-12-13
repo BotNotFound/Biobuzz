@@ -80,6 +80,10 @@ public class RobotContainer {
         return follower;
     }
 
+    public Intake intake() {
+        return intake;
+    }
+
     public Shooter shooter() {
         return shooter;
     }
@@ -116,6 +120,7 @@ public class RobotContainer {
     //   RT: Shoot
     //   LT: Intake                 LB: Outtake
     //   A: Flip turret 180 degrees
+    //   B: Toggle matchloader up / down
     //   X: Toggle turret hold 0 / normal operation
     // If several are held, the first one listed above wins.
     private void updateMechanisms() {
@@ -131,6 +136,10 @@ public class RobotContainer {
 
         if (operator.aWasPressed()) {
             turret.flip();
+        }
+
+        if (operator.bWasPressed()) {
+            intake.toggleMatchloader().schedule();
         }
 
         Mode desired;

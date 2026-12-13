@@ -42,6 +42,14 @@ public class AutoRoutines {
         return waitMs(AutoConstants.BALL_WAIT_MS);
     }
 
+    public Command matchloaderUp() {
+        return intake.matchloaderUp();
+    }
+
+    public Command matchloaderDown() {
+        return intake.matchloaderDown();
+    }
+
     // Intake and transfer at hold power; the gate is untouched, so it stays closed.
     private Command hold() {
         return parallel(intake.run(AutoConstants.HOLD_POWER),
@@ -51,6 +59,11 @@ public class AutoRoutines {
     // Runs the route with intake and transfer at full power and the gate closed.
     public Command collect(Command route) {
         return deadline(route, parallel(intake.run(), transfer.run()));
+    }
+
+    // Runs the route with intake, transfer, and the matchloader down, raising it when done.
+    public Command collectWithMatchloader(Command route) {
+        return deadline(route, parallel(intake.run(), transfer.run(), intake.holdMatchloaderDown()));
     }
 
     // Drives while the shooter spins up (balls held at hold power, gate closed), then opens the

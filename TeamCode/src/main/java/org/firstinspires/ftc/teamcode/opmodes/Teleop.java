@@ -35,6 +35,7 @@ public class Teleop extends OpMode {
         Shooter shooter = robot.shooter();
 
         telemetry.addData("mode", robot.modeName());
+        telemetry.addData("matchloader", robot.intake().isMatchloaderDown() ? "DOWN" : "UP");
         telemetry.addData("heading (deg)", "%.1f", Math.toDegrees(pose.heading()));
         telemetry.addData("x / y (in)", "%.1f / %.1f", pose.x(), pose.y());
         telemetry.addData("heading resets (START)", robot.headingResets());

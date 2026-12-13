@@ -10,6 +10,13 @@ public class Constants {
         public static final DcMotorSimple.Direction DIRECTION = DcMotorSimple.Direction.REVERSE;
         public static final double RUN_POWER = 1.0;
         public static final double REVERSE_POWER = -0.5;
+
+        public static final String MATCHLOADER_SERVO_NAME = "matchloader";
+        public static final double MATCHLOADER_MIN_PULSE_US = 500;
+        public static final double MATCHLOADER_MAX_PULSE_US = 2500;
+        // TODO: tune with MatchloaderTuneOpMode (one side up, one side down).
+        public static final double MATCHLOADER_UP_POSITION = 0.0;
+        public static final double MATCHLOADER_DOWN_POSITION = 1.0;
     }
 
     public static class ShooterConstants {
