@@ -6,19 +6,32 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Constants.IntakeConstants;
+import org.firstinspires.ftc.teamcode.Constants.ShooterConstants;
+import org.firstinspires.ftc.teamcode.Constants.TransferConstants;
 import org.firstinspires.ftc.teamcode.RobotContainer;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.util.CurrentMonitor;
 
 @TeleOp(name = "TeleOp")
 public class Teleop extends OpMode {
 
     private RobotContainer robot;
+    // FTC Dashboard only (not the Driver Station); null when Dashboard isn't running.
+    private Telemetry dashboardTelemetry;
+    private CurrentMonitor currents;
 
     @Override
     public void init() {
         FtcDashboard dashboard = FtcDashboard.getInstance();
         if (dashboard != null) {
-            telemetry = new MultipleTelemetry(telemetry, dashboard.getTelemetry());
+            dashboardTelemetry = dashboard.getTelemetry();
+            telemetry = new MultipleTelemetry(telemetry, dashboardTelemetry);
+            // Drive motor names match pedro/Constants.drivetrainConfig.
+            currents = new CurrentMonitor(hardwareMap, "FL", "FR", "BL", "BR",
+                    ShooterConstants.MOTOR_NAME, IntakeConstants.MOTOR_NAME,
+                    TransferConstants.MOTOR_NAME);
         }
         robot = new RobotContainer(hardwareMap, gamepad1, gamepad2);
     }
@@ -49,6 +62,10 @@ public class Teleop extends OpMode {
         telemetry.addData("shooter target rpm", shooter.getTargetRpm());
         telemetry.addData("shooter motor rpm", Math.round(shooter.getMotorRpm()));
         telemetry.addData("shooter at speed", shooter.atSpeed());
+        if (currents != null) {
+            // Added to Dashboard's telemetry only; telemetry.update() sends it with the rest.
+            currents.addTo(dashboardTelemetry);
+        }
         telemetry.update();
     }
 

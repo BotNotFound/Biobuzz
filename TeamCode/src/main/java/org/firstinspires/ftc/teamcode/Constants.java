@@ -14,6 +14,8 @@ public class Constants {
         // While shooting with the gate open: 25% below full power.
         public static final double SHOOT_POWER = 0.75;
         public static final double REVERSE_POWER = -0.5;
+        // TeleOp, while just driving (no intake/outtake/shoot button held).
+        public static final double IDLE_POWER = 0.25;
     }
 
     public static class ShooterConstants {

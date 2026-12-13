@@ -41,7 +41,8 @@ public class RobotContainer {
     private final Command lowerHiveAim;
     private final Command upperHiveAim;
 
-    private Mode mode = Mode.NONE;
+    // Null until the first update, so the NONE mode's idle intake gets scheduled on the first loop.
+    private Mode mode = null;
     private int headingResets = 0;
     private int poseResets = 0;
     private String startPoseSource = "not set";
@@ -89,7 +90,12 @@ public class RobotContainer {
     }
 
     public void stop() {
-        setMode(Mode.NONE);
+        // Cancel directly: switching to NONE would start the idle intake.
+        if (activeCommand != null) {
+            activeCommand.cancel();
+            activeCommand = null;
+        }
+        mode = null;
         Scheduler.execute();
         OpModeStorage.persist(follower.pose());
     }
@@ -128,7 +134,7 @@ public class RobotContainer {
     }
 
     public String modeName() {
-        return mode.name();
+        return mode == null ? "NONE" : mode.name();
     }
 
     // Controller 1: left stick = motion, right stick = rotation, both field centric.
@@ -243,7 +249,9 @@ public class RobotContainer {
                         transfer.runWhenGateOpen(), shooter.run(),
                         transfer.gate(shooter::atSpeed));
                 break;
-            default:
+            case NONE:
+                // Just driving: keep the intake turning slowly.
+                activeCommand = intake.run(IntakeConstants.IDLE_POWER);
                 break;
         }
 
