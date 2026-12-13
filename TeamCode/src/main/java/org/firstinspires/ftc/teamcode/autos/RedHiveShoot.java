@@ -27,8 +27,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.FieldGeometry;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
-@Autonomous(name = "HiveShoot", group = "Autonomous")
-public class HiveShoot extends LinearOpMode {
+@Autonomous(name = "RedHiveShoot", group = "Autonomous")
+public class RedHiveShoot extends LinearOpMode {
 
     private Follower follower;
     private AutoRoutines routines;
@@ -51,12 +51,12 @@ public class HiveShoot extends LinearOpMode {
     private final Pose halfHiveControl2;
     private final Pose park;
 
-    public HiveShoot() {
+    public RedHiveShoot() {
         this(false);
     }
 
     /** Use blue = true for the Blue alliance: every pose is mirrored across the field. */
-    protected HiveShoot(boolean blue) {
+    protected RedHiveShoot(boolean blue) {
         this.blue = blue;
         start = p(58.6083, 8.4125, 90);
         shoot = p(58.6, 8.4, 90);

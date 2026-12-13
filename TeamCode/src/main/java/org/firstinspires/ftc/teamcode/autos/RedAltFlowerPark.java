@@ -25,8 +25,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.FieldGeometry;
 import org.firstinspires.ftc.teamcode.util.OpModeStorage;
 
-@Autonomous(name = "AltFlowerPark", group = "Autonomous")
-public class AltFlowerPark extends LinearOpMode {
+@Autonomous(name = "RedAltFlowerPark", group = "Autonomous")
+public class RedAltFlowerPark extends LinearOpMode {
 
     private Follower follower;
     private AutoRoutines routines;
@@ -38,12 +38,12 @@ public class AltFlowerPark extends LinearOpMode {
     private final Pose parkPath;
     private final Pose parkPathControl1;
 
-    public AltFlowerPark() {
+    public RedAltFlowerPark() {
         this(false);
     }
 
     /** Use blue = true for the Blue alliance: every pose is mirrored across the field. */
-    protected AltFlowerPark(boolean blue) {
+    protected RedAltFlowerPark(boolean blue) {
         this.blue = blue;
         start = p(59, 133.9509, 90);
         parkPath = p(14.1936, 119.3296, 270);

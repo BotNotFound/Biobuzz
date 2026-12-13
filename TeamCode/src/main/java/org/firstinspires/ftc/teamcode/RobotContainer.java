@@ -43,8 +43,11 @@ public class RobotContainer {
 
     private Mode mode = Mode.NONE;
     private int headingResets = 0;
+    // Heading (radians) the robot had when START was last pressed. Only the field-centric drive
+    // uses it, so the pose heading the turret aims with stays the true field heading.
+    private double driveHeadingOffset = 0;
     private Command activeCommand = null;
-    private boolean turretHoldingZero = true;
+    private boolean turretHoldingZero = false;
     private boolean aimingOtherHive = false;
 
     public RobotContainer(HardwareMap hardwareMap, Gamepad driver, Gamepad operator,
@@ -112,11 +115,11 @@ public class RobotContainer {
     }
 
     // Controller 1: left stick = motion, right stick = rotation, both field centric.
-    //   START: reset heading. Face the robot straight away from the driver, then press it.
+    //   START: re-zero the drive direction. Face the robot straight away from the driver, then press
+    //   it. This does not change the robot pose, so the turret aim is unaffected.
     private void updateDrive() {
         if (driver.startWasPressed()) {
-            Pose pose = follower.pose();
-            follower.setPose(new Pose(pose.x(), pose.y(), 0));
+            driveHeadingOffset = follower.pose().heading();
             headingResets++;
         }
 
@@ -124,7 +127,7 @@ public class RobotContainer {
                 -driver.left_stick_y,
                 -driver.left_stick_x,
                 -driver.right_stick_x,
-                follower.pose().heading()
+                follower.pose().heading() - driveHeadingOffset
         );
 
         follower.manual(powers);
@@ -135,11 +138,11 @@ public class RobotContainer {
     //   RT: Shoot
     //   LT: Intake                 LB: Outtake
     //   A: Flip turret 180 degrees
-    //   X: Switch turret aim between own alliance hive and the other hive
-    //   Y: Toggle turret hold 0 / auto aim
+    //   X: Toggle turret hold 0 / auto aim
+    //   Y: Switch turret aim between own alliance hive and the other hive
     // If several are held, the first one listed above wins.
     private void updateMechanisms() {
-        if (operator.yWasPressed()) {
+        if (operator.xWasPressed()) {
             turretHoldingZero = !turretHoldingZero;
             if (turretHoldingZero) {
                 activeAim().cancel();
@@ -149,7 +152,7 @@ public class RobotContainer {
             }
         }
 
-        if (operator.xWasPressed()) {
+        if (operator.yWasPressed()) {
             if (!turretHoldingZero) {
                 activeAim().cancel();
             }
@@ -213,7 +216,12 @@ public class RobotContainer {
     }
 
     public void getAutoPose() {
-        follower.setPose(OpModeStorage.autonomousEndPose);
+        Pose autoPose = OpModeStorage.autonomousEndPose;
+        if (autoPose == null) {
+            autoPose = alliance == Alliance.BLUE
+                    ? FieldConstants.BLUE_DEFAULT_START : FieldConstants.RED_DEFAULT_START;
+        }
+        follower.setPose(autoPose);
         follower.update();
     }
 

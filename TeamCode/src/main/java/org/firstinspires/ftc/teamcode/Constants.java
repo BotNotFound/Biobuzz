@@ -103,6 +103,13 @@ public class Constants {
         // right. RED_HIVE_LOWER is measured on the field; the other cells are derived from it by
         // mirroring across the field centerlines (x -> 142 - x, y -> 142 - y).
         public static final double FIELD_SIZE = 142;
+
+        // TeleOp start poses when no autonomous has run: Red in the bottom left corner, Blue in
+        // the top right corner.
+        public static final com.pedropathing.math.Pose RED_DEFAULT_START =
+            new com.pedropathing.math.Pose(0, 0, 0);
+        public static final com.pedropathing.math.Pose BLUE_DEFAULT_START =
+            new com.pedropathing.math.Pose(FIELD_SIZE, FIELD_SIZE, 0);
         public static final com.pedropathing.math.Pose RED_HIVE_LOWER =
             new com.pedropathing.math.Pose(57.55, 50, 0);
         public static final com.pedropathing.math.Pose RED_HIVE_UPPER =
