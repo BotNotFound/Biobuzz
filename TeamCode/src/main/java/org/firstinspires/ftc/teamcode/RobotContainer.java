@@ -150,14 +150,26 @@ public class RobotContainer {
         }
 
         DrivePowers powers = ManualDrive.fieldCentric(
-                -driver.left_stick_y * ControlConstants.DRIVE_SPEED,
-                -driver.left_stick_x * ControlConstants.DRIVE_SPEED,
-                -driver.right_stick_x * ControlConstants.DRIVE_SPEED,
+                -driver.left_stick_y,
+                -driver.left_stick_x,
+                -driver.right_stick_x,
                 follower.pose().heading() - driveHeadingOffset
         );
 
-        follower.manual(powers);
+        follower.manual(limitSpeed(powers));
         follower.update();
+    }
+
+    // Caps every wheel at DRIVE_SPEED. Each mecanum wheel gets forward +/- strafe +/- turn, and
+    // Pedro only scales the wheels down when one goes over 1.0 -- so scaling the stick inputs
+    // alone let driving while turning, or at an angle to the robot, still reach 100%. The
+    // largest wheel power is |forward| + |strafe| + |turn|, so scale by that.
+    private static DrivePowers limitSpeed(DrivePowers powers) {
+        double largestWheel = Math.abs(powers.forward()) + Math.abs(powers.strafe())
+                + Math.abs(powers.turn());
+        double scale = ControlConstants.DRIVE_SPEED / Math.max(1.0, largestWheel);
+        return new DrivePowers(powers.forward() * scale, powers.strafe() * scale,
+                powers.turn() * scale);
     }
 
     // Both controllers must hold D-pad up; the reset happens once when the second one is pressed.
