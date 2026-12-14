@@ -15,7 +15,7 @@ public class Constants {
         public static final double SHOOT_POWER = 0.75;
         public static final double REVERSE_POWER = -0.5;
         // TeleOp, while just driving (no intake/outtake/shoot button held).
-        public static final double IDLE_POWER = 0.25;
+        public static final double IDLE_POWER = 0.5;
     }
 
     public static class ShooterConstants {
@@ -30,11 +30,6 @@ public class Constants {
         // TODO: tune the target wheel RPM on the robot.
         public static final double TARGET_RPM = 3300;
         public static final double RPM_TOLERANCE = 75;
-        // TeleOp, when RT is not held: the flywheel idles at this fraction of the target RPM.
-        public static final double IDLE_FRACTION = 0.7;
-        // While idling, if the wheel ends up this far above the idle speed (the target dropped as
-        // the robot moved closer), it coasts back down instead of braking.
-        public static final double IDLE_COAST_MARGIN_RPM = 150;
 
         // The speed the motor actually reaches under flywheel load, NOT its no-load free speed.
         // F is a feedforward -- it converts the target into the duty needed to hold it -- so it

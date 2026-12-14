@@ -22,8 +22,6 @@ public class Shooter {
     private DcMotor.RunMode mode;
     private boolean running = false;
     private boolean fullPower = false;
-    // Idle: true once the coasting wheel has slowed to the idle speed and velocity control holds it.
-    private boolean holdingIdle = false;
     private double targetRpm = ShooterConstants.TARGET_RPM;
 
     public Shooter(HardwareMap hardwareMap) {
@@ -47,32 +45,6 @@ public class Shooter {
                 coast();
                 running = false;
             })
-            .requiring(motor);
-    }
-
-    /**
-     * Keeps the wheel at IDLE_FRACTION of the target RPM, so the next shot starts most of the way
-     * up. Coasts down to the idle speed instead of braking to it, and coasts again if the idle
-     * speed drops well below the wheel (the target follows the distance to the hive).
-     */
-    public Command idle() {
-        return Command.build()
-            .setStart(() -> holdingIdle = false)
-            .setExecute(() -> {
-                double idleRpm = idleRpm();
-                double rpm = getRpm();
-                if (holdingIdle && rpm > idleRpm + ShooterConstants.IDLE_COAST_MARGIN_RPM) {
-                    holdingIdle = false;
-                } else if (!holdingIdle && rpm <= idleRpm) {
-                    holdingIdle = true;
-                }
-                if (holdingIdle) {
-                    holdVelocity(idleRpm);
-                } else {
-                    coast();
-                }
-            })
-            .setEnd(endCondition -> coast())
             .requiring(motor);
     }
 
@@ -125,10 +97,6 @@ public class Shooter {
 
     public double getTargetRpm() {
         return targetRpm;
-    }
-
-    public double idleRpm() {
-        return targetRpm * ShooterConstants.IDLE_FRACTION;
     }
 
     public double getMotorRpm() {

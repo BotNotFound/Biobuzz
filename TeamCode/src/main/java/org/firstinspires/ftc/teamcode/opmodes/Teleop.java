@@ -60,7 +60,6 @@ public class Teleop extends OpMode {
         telemetry.addData("shooter wheel rpm", Math.round(shooter.getRpm()));
         telemetry.addData("distance to hive (in)", "%.1f", robot.distanceToHive());
         telemetry.addData("shooter target rpm", shooter.getTargetRpm());
-        telemetry.addData("shooter idle rpm (RT released)", Math.round(shooter.idleRpm()));
         telemetry.addData("shooter motor rpm", Math.round(shooter.getMotorRpm()));
         telemetry.addData("shooter at speed", shooter.atSpeed());
         if (currents != null) {
