@@ -249,11 +249,13 @@ public class RobotContainer {
         }
 
         switch (desired) {
+            // Whenever RT isn't held the flywheel idles (coasting down to it, never braking), so
+            // the next shot starts most of the way up.
             case INTAKE:
-                activeCommand = parallel(intake.run(), transfer.run());
+                activeCommand = parallel(intake.run(), transfer.run(), shooter.idle());
                 break;
             case OUTTAKE:
-                activeCommand = parallel(intake.reverse(), transfer.reverse());
+                activeCommand = parallel(intake.reverse(), transfer.reverse(), shooter.idle());
                 break;
             case SHOOT:
                 // Intake at normal power until the gate opens, then at shooting power.
@@ -263,7 +265,7 @@ public class RobotContainer {
                 break;
             case NONE:
                 // Just driving: keep the intake turning slowly.
-                activeCommand = intake.run(IntakeConstants.IDLE_POWER);
+                activeCommand = parallel(intake.run(IntakeConstants.IDLE_POWER), shooter.idle());
                 break;
         }
 
